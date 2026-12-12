@@ -1,6 +1,8 @@
 /* makecool.app
-   Layout concept: one fixed WebGL "liquid" fills the viewport; every section is a band of it
-   with its own palette, typeface and ink. Sections are transparent and the bands meet at a wobbling edge. */
+   Layout concept: a WebGL "liquid" fills the viewport; every section is a band of it with its own palette,
+   typeface and ink. Sections are transparent; each one carries a backdrop (.liquid, added by site.js) that is
+   cut along a wave and shows a viewport-fixed canvas through the cut, so the bands meet at a wobbling edge
+   that scrolls with the page itself. */
 
 :root {
   --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
@@ -18,6 +20,7 @@
   --f-sugar: "Baloo 2", "Arial Rounded MT Bold", sans-serif;
 
   --gutter: clamp(16px, 4vw, 56px);
+  --seam: 48px;   /* how far a band's backdrop reaches past the band; site.js sets it */
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: dark;
 }
@@ -69,9 +72,19 @@ svg { width: 1.15em; height: 1.15em; flex: none; }
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
-#gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: none; pointer-events: none; }
-html.gl #gl { display: block; }
 main { position: relative; z-index: 1; }
+
+/* ── Liquid backdrop of a band ──
+   .liquid sits under the band's content and reaches --seam past it, up and down, so neighbours overlap.
+   .liquid__clip is cut along the wave (site.js writes the polygon); the canvas inside is fixed to the viewport
+   and only shows through the cut. The cut moves with the page, so the seam never trails the content. */
+.liquid { position: absolute; z-index: -1; inset: calc(-1 * var(--seam)) 0; pointer-events: none; }
+.liquid.is-first { top: 0; }
+.liquid.is-last { bottom: 0; }
+.liquid__clip { position: absolute; inset: 0; clip-path: inset(0); background: var(--bg); }
+.liquid__gl { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; display: block; }
+.liquid__rim { position: absolute; left: 0; top: 0; width: 100%; height: calc(2 * var(--seam)); overflow: visible; fill: none; stroke: #fff; stroke-width: 12; opacity: .1; filter: blur(6px); }
+.liquid.is-first .liquid__rim { display: none; }
 
 .grain {
   position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
@@ -149,7 +162,7 @@ main:focus { outline: none; }
 
 /* ── Hero ── */
 .hero { min-height: 100svh; display: flex; }
-html.gl .hero::before { content: ""; position: absolute; inset: 38% 0 0 0; pointer-events: none; background: linear-gradient(to bottom, transparent, rgba(12, 10, 36, .84) 58%); }
+.hero .liquid__clip::after { content: ""; position: absolute; inset: 38% 0 0 0; background: linear-gradient(to bottom, transparent, rgba(12, 10, 36, .84) 58%); }   /* inside the backdrop, so it ends at the wave */
 .hero__in { position: relative; }
 .hero__in { display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(1.2rem, 3vh, 2.4rem); padding-block: 7rem clamp(2rem, 5vh, 3.5rem); }
 .hero__title {
@@ -172,7 +185,7 @@ html.gl .hero::before { content: ""; position: absolute; inset: 38% 0 0 0; point
 @media (hover: hover) { html.gl .hero__hint { display: block; } }
 
 /* ── Lobby ── */
-.lobby { padding-block: clamp(1rem, 4vh, 3rem) clamp(4rem, 10vh, 8rem); overflow: clip; }
+.lobby { padding-block: clamp(1rem, 4vh, 3rem) clamp(4rem, 10vh, 8rem); overflow-x: clip; }
 .marquee { border-block: 1.5px solid var(--line); padding-block: 1.1rem; overflow: hidden; }
 .marquee__track { display: flex; align-items: center; gap: 2.2rem; width: max-content; animation: marquee 46s linear infinite; font-size: clamp(1.5rem, 3.2vw, 2.7rem); line-height: 1; white-space: nowrap; }
 .marquee__track i { width: .42em; height: .42em; background: var(--accent); rotate: 45deg; flex: none; }
@@ -192,7 +205,7 @@ html.gl .hero::before { content: ""; position: absolute; inset: 38% 0 0 0; point
 .filter__btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 /* ── World ── */
-.world { min-height: 100svh; display: flex; align-items: center; padding-block: clamp(5rem, 13vh, 9rem); overflow: clip; }
+.world { min-height: 100svh; display: flex; align-items: center; padding-block: clamp(5rem, 13vh, 9rem); overflow-x: clip; }
 .world__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; position: relative; }
 .world__grid--wide { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
 .world--flip .world__copy { order: 2; }
@@ -306,7 +319,7 @@ html.still .hero__title .ch { transition: none; }
 [data-theme="or-sea"]   { --bg: #123f57; --ink: #e9f6ff; --soft: rgba(233, 246, 255, .8); --line: rgba(233, 246, 255, .24); --accent: #ffc145; --on-accent: #2a1c00; }
 [data-theme="or-night"] { --bg: #14120d; --ink: #e6dec6; --soft: rgba(230, 222, 198, .78); --line: rgba(230, 222, 198, .22); --accent: #f2952b; --on-accent: #241a08; }
 .gp { --f-head: var(--f-outroll); }
-.gp section { padding-block: clamp(4.5rem, 12vh, 8.5rem); overflow: clip; }
+.gp section { padding-block: clamp(4.5rem, 12vh, 8.5rem); overflow-x: clip; }
 .gp h1, .gp h2, .gp h3 { font-family: var(--f-head); font-weight: 900; letter-spacing: -.025em; text-wrap: balance; }
 .gp h2 { font-size: clamp(2rem, 5.4vw, 4.4rem); line-height: 1.02; }
 .gp h3 { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.15; }

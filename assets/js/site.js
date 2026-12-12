@@ -1,4 +1,4 @@
-/* makecool.app — liquid background, per-section palettes, scroll choreography. No build step. */
+/* makecool.app — liquid backdrops, per-section palettes, scroll choreography. No build step. */
 (() => {
   'use strict';
 
@@ -34,25 +34,28 @@
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   for (const t of Object.values(THEMES)) t.rgb = [...t.c, t.base].flatMap(hex);
 
-  let bands = $$('[data-theme]');
   const pointer = { x: innerWidth * 0.7, y: innerHeight * 0.35, sx: innerWidth * 0.7, sy: innerHeight * 0.35, k: 0 };
   const click = { x: 0, y: 0, t: -100 };
   let party = 0;
 
-  /* ── WebGL ── */
-  const canvas = $('#gl');
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
-  let U = null;
+  /* ── Liquid ──
+     Every band carries a backdrop of its own: a box cut along the wave, with a viewport-fixed canvas inside.
+     The box belongs to the page, so the seam between two bands is moved by the browser's own scrolling and
+     stays glued to the content even where scrolling runs off the main thread (phones, tablets, motion off).
+     Script only repaints the liquid and reshapes the wave. Never draw anything that has to line up with
+     the content from a scroll position read in script: it arrives a frame or two late and the seam shakes. */
+  const SEAM = 48;        // px a backdrop reaches past its band, the wave lives inside this margin
+  const POOL = 4;         // canvases alive at once: one per band near the screen
+  const BUDGET = 700000;  // pixels per canvas
+  root.style.setProperty('--seam', SEAM + 'px');
 
   const VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }';
   const FRAG = `
 precision highp float;
 uniform vec2 uRes, uCss, uMouse;
-uniform float uTime, uScroll, uMouseK, uParty;
+uniform float uTime, uScroll, uMouseK, uParty, uVeil;
 uniform vec3 uClick;
-uniform vec3 uPal[20];
-uniform float uVeil[4];
-uniform float uEdge[4];
+uniform vec3 uPal[5];
 
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){
@@ -85,19 +88,10 @@ void main(){
   float a = fbm(p + 2.6 * w);
   float b = length(w);
 
-  float yy = px.y + (noise(vec2(px.x * .0045, uTime * .22)) - .5) * 70. + sin(px.x * .012 + uTime * .8) * 9.;
-  vec3 col = vec3(0.);
-  float glow = 0.;
-  for (int i = 0; i < 4; i++) {
-    vec3 c = mix(uPal[i * 5], uPal[i * 5 + 1], smoothstep(.3, .72, a));
-    c = mix(c, uPal[i * 5 + 2], smoothstep(.68, 1.08, b + q.y * .35));
-    c = mix(c, uPal[i * 5 + 3], smoothstep(.56, .8, q.x * .6 + a * .55) * .9);
-    c = mix(c, uPal[i * 5 + 4], uVeil[i]);
-    float e = yy - uEdge[i];
-    col = mix(col, c, smoothstep(-1.5, 1.5, e));
-    glow += exp(-abs(e) * .16);
-  }
-  col += glow * .07;
+  vec3 col = mix(uPal[0], uPal[1], smoothstep(.3, .72, a));
+  col = mix(col, uPal[2], smoothstep(.68, 1.08, b + q.y * .35));
+  col = mix(col, uPal[3], smoothstep(.56, .8, q.x * .6 + a * .55) * .9);
+  col = mix(col, uPal[4], uVeil);
   col += rip * .12;
   if (uParty > .5) col = col.gbr * .6 + col * .4 + .12 * sin(uTime * 3. + p.xyx * 6.);
   vec2 v = px / uCss - .5;
@@ -105,40 +99,134 @@ void main(){
   gl_FragColor = vec4(col, 1.);
 }`;
 
-  function initGL() {
-    if (!gl) return false;
-    const sh = (type, src) => {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; }
-      return s;
+  // One canvas with its own WebGL context. It paints the whole viewport in the palette of the band it is lent to.
+  function makeRenderer() {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'liquid__gl';
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+    if (!gl) return null;
+    const r = { canvas, gl, U: null, band: null, cw: 0, ch: 0, sig: '' };
+    const setup = () => {
+      const sh = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; }
+        return s;
+      };
+      const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+      if (!vs || !fs) return false;
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); return false; }
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      r.U = {};
+      for (const n of ['uRes', 'uCss', 'uMouse', 'uTime', 'uScroll', 'uMouseK', 'uParty', 'uClick', 'uPal', 'uVeil']) r.U[n] = gl.getUniformLocation(prog, n);
+      r.cw = r.ch = 0; r.sig = '';
+      return true;
     };
-    const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return false;
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); return false; }
-    gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, 'p');
-    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    U = {};
-    for (const n of ['uRes', 'uCss', 'uMouse', 'uTime', 'uScroll', 'uMouseK', 'uParty', 'uClick', 'uPal', 'uVeil', 'uEdge']) U[n] = gl.getUniformLocation(prog, n);
-    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('gl'); U = null; });
-    return true;
+    if (!setup()) return null;
+    // A lost context leaves the band on its flat colour until the browser hands the context back.
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); r.U = null; canvas.style.visibility = 'hidden'; });
+    canvas.addEventListener('webglcontextrestored', () => { if (setup()) canvas.style.visibility = ''; });
+    return r;
   }
 
-  function resize() {
-    const w = innerWidth, h = innerHeight;
-    let s = Math.min(devicePixelRatio || 1, 2) * 0.5;
-    const budget = 900000;
-    if (w * h * s * s > budget) s = Math.sqrt(budget / (w * h));
-    canvas.width = Math.max(2, Math.round(w * s)); canvas.height = Math.max(2, Math.round(h * s));
-    if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+  const bands = $$('[data-theme]').map((el, i) => {
+    const th = THEMES[el.dataset.theme] || THEMES.hero;
+    return { el, i, th, rgb: new Float32Array(th.rgb), clip: null, rim: null, r: null, on: false, first: false, top: 0, bottom: 0, wave: '' };
+  });
+  const pool = [];
+  {
+    const r = makeRenderer();
+    if (r) {
+      pool.push(r);
+      const second = bands.length > 1 && makeRenderer();   // the band below the fold is one flick away
+      if (second) pool.push(second);
+      root.classList.add('gl');
+      for (const b of bands) {
+        const back = document.createElement('div');
+        back.className = 'liquid'; back.setAttribute('aria-hidden', 'true');
+        back.innerHTML = '<div class="liquid__clip"></div><svg class="liquid__rim"><path/></svg>';
+        b.back = back; b.clip = back.firstChild; b.rim = back.lastChild.firstChild;
+        b.el.prepend(back);
+      }
+    }
+  }
+  // The first band on the page has a flat top, the last one a flat bottom; the rest meet along the wave.
+  function markEnds() {
+    const shown = bands.filter((b) => !b.el.hidden);
+    shown.forEach((b, i) => {
+      b.first = i === 0; b.wave = '';
+      if (!b.back) return;
+      b.back.classList.toggle('is-first', i === 0); b.back.classList.toggle('is-last', i === shown.length - 1);
+      if (b.first) { b.clip.style.clipPath = ''; b.rim.removeAttribute('d'); }
+    });
+  }
+  markEnds();
+
+  // The wave of a seam: the same curve the shader used to draw, now handed to CSS as a clip shape.
+  const fract = (x) => x - Math.floor(x);
+  const hash2 = (x, y) => { x = fract(x * 123.34); y = fract(y * 456.21); const d = x * (x + 45.32) + y * (y + 45.32); return fract((x + d) * (y + d)); };
+  const noise2 = (x, y) => {
+    const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+    const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+    const top = hash2(ix, iy) + (hash2(ix + 1, iy) - hash2(ix, iy)) * ux;
+    const bot = hash2(ix, iy + 1) + (hash2(ix + 1, iy + 1) - hash2(ix, iy + 1)) * ux;
+    return top + (bot - top) * uy;
+  };
+  function waveShape(width, t) {
+    let poly = '', d = '';
+    for (let x = 0; ; x += 12) {
+      const y = (SEAM - (noise2(x * 0.0045, t * 0.22) - 0.5) * 70 - Math.sin(x * 0.012 + t * 0.8) * 9).toFixed(1);
+      poly += `${x}px ${y}px,`; d += `${x ? 'L' : 'M'}${x} ${y}`;
+      if (x >= width) break;
+    }
+    return { poly: `polygon(${poly}100% 100%,0 100%)`, d };
   }
 
-  const pal = new Float32Array(60), veil = new Float32Array(4), edge = new Float32Array(4);
+  function paint(r, now) {
+    const b = r.band, gl = r.gl, c = r.canvas;
+    const cw = c.clientWidth, ch = c.clientHeight;
+    if (!r.U || !cw || !ch) return;
+    if (cw !== r.cw || ch !== r.ch) {   // the canvas is as tall as the largest viewport, so a sliding toolbar does not resize it
+      let s = Math.min(devicePixelRatio || 1, 2) * 0.5;
+      if (cw * ch * s * s > BUDGET) s = Math.sqrt(BUDGET / (cw * ch));
+      c.width = Math.max(2, Math.round(cw * s)); c.height = Math.max(2, Math.round(ch * s));
+      gl.viewport(0, 0, c.width, c.height);
+      r.cw = cw; r.ch = ch; r.sig = '';
+    }
+    // Paint only the strip the band can show, with room for the scroll to run ahead of this frame.
+    const room = Math.max(240, ch * 0.3), k = c.height / ch;
+    const y0 = Math.max(0, b.top - SEAM - room), y1 = Math.min(ch, b.bottom + SEAM + room);
+    if (y1 <= y0) return;
+    const sy = Math.floor((ch - y1) * k), sh = Math.min(c.height, Math.ceil((ch - y0) * k)) - sy;
+    if (still && pointer.k < 0.002) {   // nothing moves: repaint only when the scroll or the band changes
+      const sig = `${b.i}|${scrollY}|${sy}|${sh}|${party}`;
+      if (sig === r.sig) return;
+      r.sig = sig;
+    } else r.sig = '';
+    gl.disable(gl.SCISSOR_TEST);
+    if (sy > 0 || sh < c.height) {
+      gl.clearColor(b.rgb[12], b.rgb[13], b.rgb[14], 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.SCISSOR_TEST); gl.scissor(0, sy, c.width, sh);
+    }
+    const U = r.U;
+    gl.uniform2f(U.uRes, c.width, c.height);
+    gl.uniform2f(U.uCss, cw, ch);
+    gl.uniform2f(U.uMouse, pointer.sx, pointer.sy);
+    gl.uniform1f(U.uMouseK, pointer.k);
+    gl.uniform1f(U.uTime, clock + 12);
+    gl.uniform1f(U.uScroll, scrollY);
+    gl.uniform1f(U.uParty, party);
+    gl.uniform3f(U.uClick, click.x, click.y, still ? 100 : (now - click.t) / 1000);
+    gl.uniform3fv(U.uPal, b.rgb); gl.uniform1f(U.uVeil, b.th.veil);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
   let current = null, topBand = null;
   const t0 = performance.now();
   let clock = 0, last = t0;
@@ -146,23 +234,19 @@ void main(){
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!still) clock += dt * (party ? 5 : 1);
-    const vh = innerHeight;
+    const vh = Math.max(innerHeight, pool.length ? pool[0].ch : 0), near = Math.max(240, vh * 0.3) + SEAM;
 
-    // Which bands are on screen, and where their top edges sit.
-    let n = 0, mid = null, top = null;
-    for (const el of bands) {
-      if (el.hidden) continue;
-      const r = el.getBoundingClientRect();
-      if (r.bottom <= 0 || r.top >= vh) continue;
-      if (r.top <= vh * 0.5 && r.bottom > vh * 0.5) mid = el;
-      if (r.top <= 34 && r.bottom > 34) top = el;
-      if (n < 4) {
-        const th = THEMES[el.dataset.theme] || THEMES.hero;
-        pal.set(th.rgb, n * 5 * 3); veil[n] = th.veil; edge[n] = n === 0 ? -1e5 : r.top;
-        n++;
-      }
+    // Which bands are on screen or about to be.
+    let mid = null, top = null;
+    for (const b of bands) {
+      b.on = false;
+      if (b.el.hidden) continue;
+      const r = b.el.getBoundingClientRect();
+      if (r.bottom + near <= 0 || r.top - near >= vh) continue;
+      b.on = true; b.top = r.top; b.bottom = r.bottom;
+      if (r.top <= innerHeight * 0.5 && r.bottom > innerHeight * 0.5) mid = b.el;
+      if (r.top <= 34 && r.bottom > 34) top = b.el;
     }
-    for (let i = n; i < 4; i++) edge[i] = 1e5;
     if (mid && mid !== current) { current = mid; onBand(mid); }
     if (top && top !== topBand) {   // the header takes the ink and ground of the band under it
       topBand = top;
@@ -173,24 +257,27 @@ void main(){
     pointer.sx += (pointer.x - pointer.sx) * 0.08; pointer.sy += (pointer.y - pointer.sy) * 0.08;
     pointer.k += ((fine && !still ? 1 : 0) - pointer.k) * 0.03;
 
-    if (U) {
-      gl.uniform2f(U.uRes, canvas.width, canvas.height);
-      gl.uniform2f(U.uCss, innerWidth, vh);
-      gl.uniform2f(U.uMouse, pointer.sx, pointer.sy);
-      gl.uniform1f(U.uMouseK, pointer.k);
-      gl.uniform1f(U.uTime, clock + 12);
-      gl.uniform1f(U.uScroll, scrollY);
-      gl.uniform1f(U.uParty, party);
-      gl.uniform3f(U.uClick, click.x, click.y, still ? 100 : (now - click.t) / 1000);
-      gl.uniform3fv(U.uPal, pal); gl.uniform1fv(U.uVeil, veil); gl.uniform1fv(U.uEdge, edge);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (pool.length) {
+      // Lend a canvas to every band near the screen, taking them back from the bands that left.
+      for (const r of pool) if (r.band && !r.band.on) { r.band.r = null; r.band = null; }
+      const width = root.clientWidth, key = `${width}:${clock}`;
+      let shape = null;
+      for (const b of bands) {
+        if (!b.on) continue;
+        if (!b.r) {
+          let r = pool.find((x) => !x.band);
+          if (!r && pool.length < POOL && (r = makeRenderer())) pool.push(r);
+          if (r) { r.band = b; b.r = r; r.sig = ''; b.clip.prepend(r.canvas); }
+        }
+        if (!b.first && b.wave !== key) {
+          shape = shape || waveShape(width, clock + 12);
+          b.clip.style.clipPath = shape.poly; b.rim.setAttribute('d', shape.d); b.wave = key;
+        }
+        if (b.r) paint(b.r, now);
+      }
     }
     tiltStep();
   }
-
-  if (initGL()) root.classList.add('gl');
-  resize();
-  addEventListener('resize', resize);
 
   /* ── Side dots follow the band in the middle of the screen ── */
   const dots = $('.dots');
@@ -209,8 +296,10 @@ void main(){
   function onBand(el) {
     if (dots) $$('a', dots).forEach((a) => a.classList.toggle('is-active', a.dataset.for === el.id));
     root.style.setProperty('--mid-ink', getComputedStyle(el).getPropertyValue('--ink'));
+    const base = (THEMES[el.dataset.theme] || THEMES.hero).base;
     const m = $('meta[name="theme-color"]');
-    if (m) m.content = (THEMES[el.dataset.theme] || THEMES.hero).base;
+    if (m) m.content = base;
+    document.body.style.backgroundColor = base;   // what shows when the page is pulled past its end
   }
 
   /* ── Pointer: liquid swirl, click ripple, cursor companion, device tilt ── */
@@ -271,8 +360,6 @@ void main(){
   }
   setStill(still, false);
   if (motionBtn) motionBtn.addEventListener('click', () => { setStill(!still, true); toast(still ? 'Motion paused' : 'Motion on'); });
-  {
-  }
   (function loop(now) { if (!document.hidden) frame(now); requestAnimationFrame(loop); })(performance.now());
 
   const scrollToEl = (target) => {
@@ -294,7 +381,7 @@ void main(){
     $$('.filter__btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
     const shown = worlds.filter((w) => { w.hidden = !(f === 'all' || w.dataset.platform.split(' ').includes(f)); return !w.hidden; });
     shown.forEach((w, i) => { const c = $('.count', w); if (c) c.textContent = shown.length < 2 ? '' : `${String(i + 1).padStart(2, '0')} / ${String(shown.length).padStart(2, '0')}`; });
-    buildDots(); current = null;
+    buildDots(); markEnds(); current = null;
     if (hasGsap) ScrollTrigger.refresh();
     return shown;
   }
