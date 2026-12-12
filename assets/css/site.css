@@ -204,6 +204,9 @@ main:focus { outline: none; }
 .filter__btn:hover { border-color: var(--ink); }
 .filter__btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
+/* ── Ribbon: an empty band before the first game ── */
+.ribbon { height: clamp(150px, 24vh, 230px); }
+
 /* ── World ── */
 .world { min-height: 100svh; display: flex; align-items: center; padding-block: clamp(5rem, 13vh, 9rem); overflow-x: clip; }
 .world__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; position: relative; }
