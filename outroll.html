@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Outroll: Dice Strategy — a free dice strategy game for iPhone and iPad</title>
+<meta name="description" content="Outroll is a free turn-based dice strategy game for iPhone and iPad. Out-roll your neighbours on a hex map and take their land. Pass and play for 2 to 6 players, or play the computer. No ads, no purchases, works offline.">
+<meta name="theme-color" content="#2b2619">
+<link rel="canonical" href="https://makecool.app/outroll.html">
+<meta property="og:title" content="Outroll: Dice Strategy">
+<meta property="og:description" content="Roll higher. Take the land. A free dice strategy game for iPhone and iPad: pass and play for 2 to 6, no ads, no purchases, offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makecool.app/outroll.html">
+<meta property="og:image" content="https://makecool.app/assets/img/outroll-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Outroll: Dice Strategy",
+  "alternateName": "Outroll",
+  "url": "https://makecool.app/outroll.html",
+  "image": "https://makecool.app/assets/img/outroll-og.jpg",
+  "description": "Outroll is a turn-based dice strategy game on a hex map. Pick one of your territories, attack a neighbour, and both sides roll every die they have: the higher total wins the ground. Take land until the whole map is yours.",
+  "genre": ["Strategy", "Board game", "Dice game", "Turn-based strategy"],
+  "gamePlatform": ["iPhone", "iPad"],
+  "operatingSystem": "iOS 26.0 or later, iPadOS 26.0 or later",
+  "applicationCategory": "GameApplication",
+  "playMode": ["SinglePlayer", "MultiPlayer"],
+  "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 6 },
+  "inLanguage": ["en", "ru", "de", "es", "fr", "it", "ja", "ko", "pt-BR", "tr", "zh-Hans"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "MakeCool", "url": "https://makecool.app/" },
+  "publisher": { "@type": "Organization", "name": "MakeCool", "url": "https://makecool.app/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is Outroll free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Outroll is free, with no ads and no in-app purchases." } },
+    { "@type": "Question", "name": "Does Outroll need an internet connection?", "acceptedAnswer": { "@type": "Answer", "text": "No. Outroll plays fully offline and has no account or sign-in." } },
+    { "@type": "Question", "name": "Can I play Outroll with friends?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Two to six people can pass and play on one iPhone or iPad, taking turns. You can mix human and computer players at the same table." } },
+    { "@type": "Question", "name": "Do computer players cheat?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every roll is shown die by die, and computer players never get extra dice. Harder opponents just play smarter." } },
+    { "@type": "Question", "name": "Which devices and languages does Outroll support?", "acceptedAnswer": { "@type": "Answer", "text": "Outroll runs on iPhone (landscape) and iPad. It is available in English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish and Simplified Chinese." } },
+    { "@type": "Question", "name": "Does Outroll collect any data?", "acceptedAnswer": { "@type": "Answer", "text": "No. Outroll collects no data. Progress and settings are stored on your device only." } }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0a24'/%3E%3Ccircle cx='24' cy='26' r='14' fill='%23ff3d81'/%3E%3Ccircle cx='42' cy='40' r='14' fill='%23ffb21e'/%3E%3Ccircle cx='40' cy='22' r='9' fill='%232b3bff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@900&family=Unbounded:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="makecool.app home"><span class="nav__mark"></span>makecool<b>.app</b></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy</a>
+    <button type="button" class="nav__motion" aria-label="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>Motion</span></button>
+  </nav>
+</header>
+
+<main class="gp" id="top" tabindex="-1">
+
+  <section class="gp-hero" data-theme="outroll">
+    <div class="wrap">
+      <div class="gp-hero__top">
+        <img class="gp-icon" src="assets/img/outroll-icon.webp" width="360" height="360" alt="Outroll app icon: two blue dice charging at a red die behind castle walls">
+        <div>
+          <h1>Outroll</h1>
+          <p class="gp-tag">Roll higher. Take the land.</p>
+        </div>
+      </div>
+      <div class="gp-hero__body">
+        <p class="lead">Outroll is a dice strategy game for iPhone and iPad. Out-roll your neighbours on a hex map and take their land until the whole map is yours. The rules take a minute to learn, and every turn asks the same question: push on or hold the line?</p>
+        <div class="gp-hero__side">
+          <p class="gp-chips"><span class="chip"><svg><use href="#i-phone"/></svg>iPhone</span><span class="chip"><svg><use href="#i-pad"/></svg>iPad</span><span class="chip">Dice strategy</span><span class="chip">Free</span><span class="chip">2–6 players</span></p>
+          <!--appstore--><span class="gp-soon"><span class="pulse"></span>Coming soon to the App Store</span><!--/appstore-->
+        </div>
+      </div>
+      <div class="gp-wide" data-reveal>
+        <img src="assets/img/outroll-1.webp" width="1800" height="828" alt="An Outroll battle: a hex map split between five colours, five blue dice rolling 12 against one green die rolling 3">
+      </div>
+    </div>
+  </section>
+
+  <section data-theme="or-sand">
+    <div class="wrap">
+      <p class="eyebrow">How to play</p>
+      <h2 data-reveal>Three moves. One question.</h2>
+      <ol class="gp-steps">
+        <li data-reveal><h3>Pick a fight</h3><p>Choose one of your territories, then tap an enemy territory next to it.</p></li>
+        <li data-reveal><h3>Roll everything</h3><p>Both sides roll every die they have. The higher total wins the ground. A tie goes to the defender.</p></li>
+        <li data-reveal><h3>End the turn</h3><p>Reinforcements arrive: as many dice as there are territories in your largest connected region.</p></li>
+      </ol>
+      <p class="gp-quote" data-reveal>The dice are honest. Every roll is shown die by die, and computer players never get extra dice. Harder opponents just play smarter.</p>
+    </div>
+  </section>
+
+  <section data-theme="or-sea">
+    <div class="wrap">
+      <p class="eyebrow">The maps</p>
+      <h2 data-reveal>24 maps that keep changing the rules.</h2>
+      <p class="lead" style="margin-top:1.2rem" data-reveal>Each map comes in three sizes: small for a quick game, large for a long war. Can't decide? Tap Random.</p>
+      <ul class="gp-cards">
+        <li data-reveal><img src="assets/img/outroll-fleets.webp" width="1400" height="644" alt="Outroll: fleets of dice sailing across a blue sea between coloured coasts" loading="lazy"><h3>Fleets</h3><p>Launch your dice onto the water, cross the sea and land on enemy shores.</p></li>
+        <li data-reveal><img src="assets/img/outroll-castle.webp" width="1400" height="644" alt="Outroll: a walled castle on an island in the middle of the map" loading="lazy"><h3>Castles</h3><p>Castles guard their lands with extra defense dice, pay tribute every turn and can be upgraded twice.</p></li>
+        <li data-reveal><img src="assets/img/outroll-night.webp" width="1400" height="644" alt="Outroll: the Night Bonus card offering three cards to choose from" loading="lazy"><h3>Day and night</h3><p>Some lands exist only at night, and each night you pick one of three bonus cards.</p></li>
+      </ul>
+      <ul class="gp-list" data-reveal>
+        <li>10 Command Points a turn: every attack spends one, so choose your fights</li>
+        <li>Bounty Points for skilful play pay for Swap, Airlift, Consolidated Attack and Reinforce</li>
+        <li>Autosave: leave a game and pick it up later with Continue</li>
+        <li>Three in-game music moods, sound effects, and haptics on iPhone</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-theme="or-night">
+    <div class="wrap">
+      <div class="gp-split">
+        <div>
+          <p class="eyebrow">The table</p>
+          <h2 data-reveal>Pass &amp; play for 2 to 6.</h2>
+          <p class="lead" data-reveal>Hand one iPhone or iPad around the table and take turns. Fill the empty seats with computer players on Easy, Normal or Hard, or play them alone.</p>
+          <p data-reveal>Outroll is free: no ads, no in-app purchases, no account and no data collection. It plays without an internet connection.</p>
+        </div>
+        <div class="gp-wide" data-reveal>
+          <img src="assets/img/outroll-setup.webp" width="1400" height="644" alt="Outroll setup screen: choose the map size, 2 to 6 players, how many are human, and the opponents' difficulty" loading="lazy">
+        </div>
+      </div>
+
+      <dl class="gp-facts">
+        <div><dt>Name</dt><dd>Outroll: Dice Strategy</dd></div>
+        <div><dt>Genre</dt><dd>Turn-based dice strategy</dd></div>
+        <div><dt>Platforms</dt><dd>iPhone (landscape) and iPad</dd></div>
+        <div><dt>Price</dt><dd>Free. No ads, no in-app purchases</dd></div>
+        <div><dt>Players</dt><dd>1 to 6, on one device</dd></div>
+        <div><dt>Internet</dt><dd>Not needed</dd></div>
+        <div><dt>Languages</dt><dd>English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish, Simplified Chinese</dd></div>
+        <div><dt>Made by</dt><dd>MakeCool · <a href="privacy.html">Privacy Policy</a></dd></div>
+      </dl>
+
+      <div class="gp-faq">
+        <h2>Questions</h2>
+        <details open><summary>Is Outroll free?</summary><p>Yes. Outroll is free, with no ads and no in-app purchases.</p></details>
+        <details><summary>Does it need an internet connection?</summary><p>No. Outroll plays fully offline and has no account or sign-in.</p></details>
+        <details><summary>Can I play with friends?</summary><p>Yes. Two to six people can pass and play on one iPhone or iPad, taking turns. You can mix human and computer players at the same table.</p></details>
+        <details><summary>Do computer players cheat?</summary><p>No. Every roll is shown die by die, and computer players never get extra dice. Harder opponents just play smarter.</p></details>
+        <details><summary>Which devices and languages are supported?</summary><p>Outroll runs on iPhone (landscape) and iPad, in English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish and Simplified Chinese.</p></details>
+        <details><summary>Does Outroll collect any data?</summary><p>No. Outroll collects no data. Progress and settings are stored on your device only. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" data-theme="contact">
+    <div class="wrap contact__in">
+      <h2 class="contact__title" style="font-family:var(--f-display)">More games are on the way.</h2>
+      <a class="btn" href="index.html" data-magnetic>Back to makecool.app</a>
+    </div>
+    <footer class="wrap footer">
+      <span>© 2026 MakeCool</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </section>
+
+</main>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

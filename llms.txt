@@ -1,0 +1,11 @@
+# MakeCool (makecool.app)
+
+> MakeCool is an independent game studio making desktop and mobile games for Mac, iPhone and iPad.
+
+## Games
+
+- [Outroll](https://makecool.app/outroll.html): Outroll is a free turn-based dice strategy game for iPhone and iPad. Out-roll your neighbours on a hex map and take their land. Pass and play for 2 to 6 players, or play the computer. No ads, no purchases, works offline.
+
+## Policies
+
+- [Privacy Policy](https://makecool.app/privacy.html): MakeCool games collect no personal data.
