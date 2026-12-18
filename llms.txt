@@ -9,3 +9,7 @@
 ## Policies
 
 - [Privacy Policy](https://makecool.app/privacy.html): MakeCool games collect no personal data.
+
+## Support
+
+- [Support](https://makecool.app/support.html): how to contact MakeCool about a game.
