@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Double Pals: Monster 2048 — a free merge puzzle with math for iPhone and iPad</title>
+<meta name="description" content="Double Pals is a free, cute take on 2048 for iPhone and iPad. Swipe the board and two matching monsters team up into one twice as big: 2 + 2 = 4, all the way to 2048. 11 monsters to collect. No ads, no purchases, works offline.">
+<meta name="theme-color" content="#5f43b8">
+<link rel="canonical" href="https://makecool.app/doublepals.html">
+<meta property="og:title" content="Double Pals: Monster 2048">
+<meta property="og:description" content="Two alike make one bigger! A free, cute merge puzzle with math for iPhone and iPad: 11 monsters to collect, no ads, no purchases, offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makecool.app/doublepals.html">
+<meta property="og:image" content="https://makecool.app/assets/img/doublepals-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Double Pals: Monster 2048",
+  "alternateName": "Double Pals",
+  "url": "https://makecool.app/doublepals.html",
+  "image": "https://makecool.app/assets/img/doublepals-og.jpg",
+  "description": "Double Pals is a cute take on 2048. Swipe the board and every monster slides as far as it can go; when two identical pals bump into each other, they become the next monster, twice as big. 2 + 2 = 4, 4 + 4 = 8, all the way to 2048.",
+  "genre": ["Puzzle", "Merge game", "Number game", "Educational game"],
+  "gamePlatform": ["iPhone", "iPad"],
+  "operatingSystem": "iOS 17.0 or later, iPadOS 17.0 or later",
+  "applicationCategory": "GameApplication",
+  "playMode": "SinglePlayer",
+  "numberOfPlayers": { "@type": "QuantitativeValue", "value": 1 },
+  "inLanguage": ["en", "ru", "de", "es", "fr", "it", "ja", "ko", "pt-BR", "tr", "zh-Hans"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "MakeCool", "url": "https://makecool.app/" },
+  "publisher": { "@type": "Organization", "name": "MakeCool", "url": "https://makecool.app/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is Double Pals free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Double Pals is free, with no ads and no in-app purchases." } },
+    { "@type": "Question", "name": "Does Double Pals need an internet connection?", "acceptedAnswer": { "@type": "Answer", "text": "No. Double Pals plays fully offline and has no account or sign-in." } },
+    { "@type": "Question", "name": "How is Double Pals different from classic 2048?", "acceptedAnswer": { "@type": "Answer", "text": "The tiles are monsters with names and faces of their own. Two new monsters arrive after every move instead of one, which makes a game quicker, and cookies let you take a move back." } },
+    { "@type": "Question", "name": "Where is the math in Double Pals?", "acceptedAnswer": { "@type": "Answer", "text": "Every merge doubles a number: 2 + 2 = 4, 4 + 4 = 8, up to 1024 + 1024 = 2048. Each monster's card shows the sum that makes it." } },
+    { "@type": "Question", "name": "Can I undo a move in Double Pals?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, with a cookie. You earn one for every minute of play. Feed it to your biggest monster and go back one or two moves." } },
+    { "@type": "Question", "name": "Which devices and languages does Double Pals support?", "acceptedAnswer": { "@type": "Answer", "text": "Double Pals runs on iPhone and iPad, upright or sideways. It is available in English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish and Simplified Chinese." } },
+    { "@type": "Question", "name": "Does Double Pals collect any data?", "acceptedAnswer": { "@type": "Answer", "text": "No. Double Pals collects no data. Progress and settings are stored on your device only." } }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0a24'/%3E%3Ccircle cx='24' cy='26' r='14' fill='%23ff3d81'/%3E%3Ccircle cx='42' cy='40' r='14' fill='%23ffb21e'/%3E%3Ccircle cx='40' cy='22' r='9' fill='%232b3bff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="makecool.app home"><span class="nav__mark"></span>makecool<b>.app</b></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy</a>
+    <button type="button" class="nav__motion" aria-label="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>Motion</span></button>
+  </nav>
+</header>
+
+<main class="gp gp--pals" id="top" tabindex="-1">
+
+  <section class="gp-hero" data-theme="doublepals">
+    <div class="wrap">
+      <div class="gp-hero__top">
+        <img class="gp-icon" src="assets/img/doublepals-icon.webp" width="360" height="360" alt="Double Pals app icon: a purple felt monster with four eyes and the number 2048 on its tummy, in front of a sunburst">
+        <div>
+          <h1>Double Pals</h1>
+          <p class="gp-tag">Two alike make one bigger!</p>
+        </div>
+      </div>
+      <div class="gp-hero__body">
+        <p class="lead">Double Pals is a cute take on 2048 for iPhone and iPad. Swipe the board, and two matching monsters team up into one twice as big: 2 + 2 = 4, 4 + 4 = 8, all the way to 2048. It is play first, with a little math tucked inside.</p>
+        <div class="gp-hero__side">
+          <p class="gp-chips"><span class="chip"><svg><use href="#i-phone"/></svg>iPhone</span><span class="chip"><svg><use href="#i-pad"/></svg>iPad</span><span class="chip">Merge puzzle</span><span class="chip">Math</span><span class="chip">Free</span></p>
+          <!--appstore--><span class="gp-soon"><span class="pulse"></span>Coming soon to the App Store</span><!--/appstore-->
+        </div>
+      </div>
+      <div class="gp-phones" data-reveal>
+        <div class="device device--phone"><img src="assets/img/doublepals-1.webp" width="640" height="1391" alt="A Double Pals game in progress: a 4 by 4 board of round felt monsters numbered from 2 to 1024, the purple champion Trio above the board and three cookies in a tray"></div>
+        <div class="device device--phone"><img src="assets/img/doublepals-reveal.webp" width="640" height="1391" alt="Double Pals: the words New monster! over the board as a blue monster called Bubbles, number 256, appears for the first time"></div>
+        <div class="device device--phone"><img src="assets/img/doublepals-win.webp" width="640" height="1391" alt="Double Pals: confetti and a You win! card with the purple monster Mighty Mo, 1024 + 1024 = 2048, and the buttons Keep going and New game"></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-theme="dp-mint">
+    <div class="wrap">
+      <p class="eyebrow">How to play</p>
+      <h2 data-reveal>Swipe. Double. Repeat.</h2>
+      <ol class="gp-steps">
+        <li data-reveal><h3>Swipe</h3><p>Swipe up, down, left or right. Every monster on the board slides as far as it can go.</p></li>
+        <li data-reveal><h3>Team up</h3><p>When two identical pals bump into each other, they become the next monster, twice as big.</p></li>
+        <li data-reveal><h3>Make room</h3><p>Two new little monsters arrive after every move, so keep some space on the board and plan ahead.</p></li>
+      </ol>
+      <p class="gp-quote" data-reveal>Every merge is a small sum. 2 + 2 = 4. 16 + 16 = 32. 1024 + 1024 = 2048.</p>
+    </div>
+  </section>
+
+  <section data-theme="dp-plum">
+    <div class="wrap">
+      <div class="gp-split">
+        <div>
+          <p class="eyebrow">The pals</p>
+          <h2 data-reveal>11 monsters to meet.</h2>
+          <p class="lead" data-reveal>From tiny Teeny, who is a 2, to Mighty Mo, who is 2048. Each one has a name, a colour and a funny face of its own.</p>
+          <p data-reveal>Your collection remembers the biggest monster you have ever made. Tap any pal you have found to see its card: its name and the sum that makes it, like 16 + 16 = 32.</p>
+        </div>
+        <div class="gp-phone" data-reveal>
+          <div class="device device--phone"><img src="assets/img/doublepals-2.webp" width="640" height="1391" alt="Double Pals main menu: the blue monster Bubbles, the line Monsters found: 8 of 11 above a shelf of collected monsters, and a green Play button" loading="lazy"></div>
+        </div>
+      </div>
+      <ul class="gp-list" data-reveal>
+        <li>The monsters blink, look where you swipe and celebrate every new pal</li>
+        <li>Earn a cookie for every minute of play, feed it to your biggest monster and take back one or two moves</li>
+        <li>Reach 2048, then keep going for even bigger legends</li>
+        <li>Autosave: close the game and continue later</li>
+        <li>Cheerful music, soft sound effects, and haptics on iPhone</li>
+        <li>Plays upright or sideways, on iPhone and iPad</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-theme="dp-lilac">
+    <div class="wrap">
+      <p class="eyebrow">For grown-ups</p>
+      <h2 data-reveal>Nothing to buy. Nothing to watch.</h2>
+      <p class="lead" style="margin-top:1.2rem" data-reveal>Double Pals is free: no ads, no in-app purchases, no account and no data collection. It plays without an internet connection, and nothing in the game leads out of it.</p>
+
+      <dl class="gp-facts">
+        <div><dt>Name</dt><dd>Double Pals: Monster 2048</dd></div>
+        <div><dt>Genre</dt><dd>Merge puzzle with math</dd></div>
+        <div><dt>Platforms</dt><dd>iPhone and iPad</dd></div>
+        <div><dt>Price</dt><dd>Free. No ads, no in-app purchases</dd></div>
+        <div><dt>Players</dt><dd>1</dd></div>
+        <div><dt>Internet</dt><dd>Not needed</dd></div>
+        <div><dt>Languages</dt><dd>English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish, Simplified Chinese</dd></div>
+        <div><dt>Made by</dt><dd>MakeCool · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></dd></div>
+      </dl>
+
+      <div class="gp-faq">
+        <h2>Questions</h2>
+        <details open><summary>Is Double Pals free?</summary><p>Yes. Double Pals is free, with no ads and no in-app purchases.</p></details>
+        <details><summary>Does it need an internet connection?</summary><p>No. Double Pals plays fully offline and has no account or sign-in.</p></details>
+        <details><summary>How is it different from classic 2048?</summary><p>The tiles are monsters with names and faces of their own. Two new monsters arrive after every move instead of one, which makes a game quicker, and cookies let you take a move back.</p></details>
+        <details><summary>Where is the math?</summary><p>Every merge doubles a number: 2 + 2 = 4, 4 + 4 = 8, up to 1024 + 1024 = 2048. Each monster's card shows the sum that makes it.</p></details>
+        <details><summary>Can I undo a move?</summary><p>Yes, with a cookie. You earn one for every minute of play. Feed it to your biggest monster and go back one or two moves.</p></details>
+        <details><summary>Which devices and languages are supported?</summary><p>Double Pals runs on iPhone and iPad, upright or sideways, in English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish and Simplified Chinese.</p></details>
+        <details><summary>Does Double Pals collect any data?</summary><p>No. Double Pals collects no data. Progress and settings are stored on your device only. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" data-theme="contact">
+    <div class="wrap contact__in">
+      <h2 class="contact__title" style="font-family:var(--f-display)">More games are on the way.</h2>
+      <a class="btn" href="index.html" data-magnetic>Back to makecool.app</a>
+    </div>
+    <footer class="wrap footer">
+      <span>© 2026 MakeCool</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </section>
+
+</main>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

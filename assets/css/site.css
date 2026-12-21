@@ -10,6 +10,7 @@
   --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --f-outroll: "Nunito", "Avenir Next", "Arial Rounded MT Bold", sans-serif;
+  --f-doublepals: "Fredoka", "Arial Rounded MT Bold", "Avenir Next", sans-serif;
   --f-monsters: "Silkscreen", "Courier New", monospace;
   --f-microworld: "Chakra Petch", "Arial Narrow", sans-serif;
   --f-castle: "Bungee", "Arial Black", sans-serif;
@@ -39,6 +40,7 @@ html.gl [data-theme] { background: transparent; }
 [data-theme="contact"] { --bg: #ffb21e; --ink: #1d0f02; --soft: rgba(29, 15, 2, .78); --line: rgba(29, 15, 2, .28); --accent: #1d0f02; --on-accent: #ffd98a; }
 
 [data-theme="outroll"]    { --bg: #2b2619; --ink: #e6dec6; --soft: rgba(230, 222, 198, .78); --line: rgba(230, 222, 198, .22); --accent: #f2952b; --on-accent: #241a08; --font-game: var(--f-outroll); --ts: 8.6; --lh: 1; }
+[data-theme="doublepals"] { --bg: #5f43b8; --ink: #fffaf0; --soft: rgba(255, 250, 240, .86); --line: rgba(255, 250, 240, .28); --accent: #ffd45c; --on-accent: #2c1a5e; --font-game: var(--f-doublepals); --ts: 9.2; --lh: .92; }
 [data-theme="monsters"]   { --bg: #0e1a12; --ink: #ecffd9; --soft: rgba(236, 255, 217, .76); --line: rgba(236, 255, 217, .22); --accent: #a6f25a; --on-accent: #0e1a12; --font-game: var(--f-monsters); --ts: 4.9; --lh: 1; }
 [data-theme="microworld"] { --bg: #081320; --ink: #e4f6ff; --soft: rgba(228, 246, 255, .76); --line: rgba(228, 246, 255, .2); --accent: #41e0d0; --on-accent: #06202a; --font-game: var(--f-microworld); --ts: 6.6; --lh: .95; }
 [data-theme="castle"]     { --bg: #14112e; --ink: #fff1dc; --soft: rgba(255, 241, 220, .78); --line: rgba(255, 241, 220, .22); --accent: #ffa63d; --on-accent: #221003; --font-game: var(--f-castle); --ts: 6.6; --lh: .98; }
@@ -321,7 +323,11 @@ html.still .hero__title .ch { transition: none; }
 [data-theme="or-sand"]  { --bg: #e6dcc0; --ink: #2a2619; --soft: rgba(42, 38, 25, .82); --line: rgba(42, 38, 25, .26); --accent: #a8480f; --on-accent: #fff1dc; }
 [data-theme="or-sea"]   { --bg: #123f57; --ink: #e9f6ff; --soft: rgba(233, 246, 255, .8); --line: rgba(233, 246, 255, .24); --accent: #ffc145; --on-accent: #2a1c00; }
 [data-theme="or-night"] { --bg: #14120d; --ink: #e6dec6; --soft: rgba(230, 222, 198, .78); --line: rgba(230, 222, 198, .22); --accent: #f2952b; --on-accent: #241a08; }
+[data-theme="dp-mint"]  { --bg: #cfeee2; --ink: #2a1b57; --soft: rgba(42, 27, 87, .84); --line: rgba(42, 27, 87, .24); --accent: #6a3fc9; --on-accent: #fffaf0; }
+[data-theme="dp-plum"]  { --bg: #24164f; --ink: #f3ecff; --soft: rgba(243, 236, 255, .82); --line: rgba(243, 236, 255, .22); --accent: #ffd45c; --on-accent: #2c1a5e; }
+[data-theme="dp-lilac"] { --bg: #e6dcfa; --ink: #2a1b57; --soft: rgba(42, 27, 87, .84); --line: rgba(42, 27, 87, .24); --accent: #6a3fc9; --on-accent: #fffaf0; }
 .gp { --f-head: var(--f-outroll); }
+.gp--pals { --f-head: var(--f-doublepals); }
 .gp section { padding-block: clamp(4.5rem, 12vh, 8.5rem); overflow-x: clip; }
 .gp h1, .gp h2, .gp h3 { font-family: var(--f-head); font-weight: 900; letter-spacing: -.025em; text-wrap: balance; }
 .gp h2 { font-size: clamp(2rem, 5.4vw, 4.4rem); line-height: 1.02; }
@@ -363,10 +369,17 @@ html.still .hero__title .ch { transition: none; }
 .gp-faq summary::after { content: "+"; content: "+" / ""; color: var(--accent); font-size: 1.3em; line-height: .9; transition: rotate .3s var(--ease); }
 .gp-faq details[open] summary::after { rotate: 45deg; }
 .gp-faq details p { padding-bottom: 1.2rem; max-width: 44em; }
-.world__more { margin-top: .4rem; }
+.world__cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .4rem; }
+.world--poster .world__cta { justify-content: center; }
+/* Portrait screens of a phone game, side by side. */
+.gp-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.7rem, 3vw, 3rem); justify-items: center; align-items: start; max-width: 1040px; width: 100%; margin-inline: auto; }
+.gp-phones .device, .gp-phone .device { --r: clamp(1rem, 3.6vw, 2.7rem); --bz: clamp(.22rem, .75vw, .55rem); width: 100%; max-width: 300px; }
+.gp-phones .device:nth-child(2) { margin-top: clamp(1rem, 4vw, 3.5rem); }
+.gp-phone { display: grid; justify-items: center; }
 .world--poster a.poster-link { display: block; width: 100%; max-width: 1180px; }
 .world__title a { color: inherit; text-decoration: none; }
 @media (max-width: 860px) {
+  .gp-phone .device { max-width: min(62vw, 250px); }
   .gp-hero__body, .gp-steps, .gp-cards, .gp-split, .gp-facts, .gp-list { grid-template-columns: minmax(0, 1fr); }
   .gp-facts div { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
 }
