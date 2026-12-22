@@ -39,7 +39,7 @@ html.gl [data-theme] { background: transparent; }
 [data-theme="lobby"]   { --bg: #0c0a24; --accent: #ff5c95; }
 [data-theme="contact"] { --bg: #ffb21e; --ink: #1d0f02; --soft: rgba(29, 15, 2, .78); --line: rgba(29, 15, 2, .28); --accent: #1d0f02; --on-accent: #ffd98a; }
 
-[data-theme="outroll"]    { --bg: #2b2619; --ink: #e6dec6; --soft: rgba(230, 222, 198, .78); --line: rgba(230, 222, 198, .22); --accent: #f2952b; --on-accent: #241a08; --font-game: var(--f-outroll); --ts: 8.6; --lh: 1; }
+[data-theme="outroll"]    { --bg: #e6dcc0; --ink: #2a2619; --soft: rgba(42, 38, 25, .82); --line: rgba(42, 38, 25, .26); --accent: #a8480f; --on-accent: #fff1dc; --font-game: var(--f-outroll); --ts: 8.6; --lh: 1; }
 [data-theme="doublepals"] { --bg: #5f43b8; --ink: #fffaf0; --soft: rgba(255, 250, 240, .86); --line: rgba(255, 250, 240, .28); --accent: #ffd45c; --on-accent: #2c1a5e; --font-game: var(--f-doublepals); --ts: 9.2; --lh: .92; }
 [data-theme="monsters"]   { --bg: #0e1a12; --ink: #ecffd9; --soft: rgba(236, 255, 217, .76); --line: rgba(236, 255, 217, .22); --accent: #a6f25a; --on-accent: #0e1a12; --font-game: var(--f-monsters); --ts: 4.9; --lh: 1; }
 [data-theme="microworld"] { --bg: #081320; --ink: #e4f6ff; --soft: rgba(228, 246, 255, .76); --line: rgba(228, 246, 255, .2); --accent: #41e0d0; --on-accent: #06202a; --font-game: var(--f-microworld); --ts: 6.6; --lh: .95; }

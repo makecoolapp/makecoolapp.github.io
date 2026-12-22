@@ -19,7 +19,7 @@
     lobby:      { c: ['#0c0a24', '#1b1750', '#5b1f6e', '#12314f'], base: '#0c0a24', veil: 0.35 },
     monsters:   { c: ['#0e1a12', '#1f5a2c', '#5b2f8f', '#9be564'], base: '#0e1a12', veil: 0.64 },
     microworld: { c: ['#081320', '#0f4f6b', '#2e6bff', '#ff4f8b'], base: '#081320', veil: 0.55 },
-    outroll:    { c: ['#2b2619', '#46502a', '#7a3d1c', '#e9a23b'], base: '#2b2619', veil: 0.72 },
+    outroll:    { c: ['#e6dcc0', '#d9c79a', '#f3ecd8', '#e9b56a'], base: '#e6dcc0', veil: 0.4 },
     doublepals: { c: ['#5f43b8', '#7c5cd6', '#43309a', '#b565d9'], base: '#5f43b8', veil: 0.62 },
     'dp-mint':  { c: ['#cfeee2', '#bfe3f0', '#e4dcfb', '#f6f1c9'], base: '#cfeee2', veil: 0.4 },
     'dp-plum':  { c: ['#24164f', '#3a2580', '#5a2b8a', '#1d3a6e'], base: '#24164f', veil: 0.6 },
