@@ -18,6 +18,7 @@
   --f-raccoon: "Fraunces", Georgia, serif;
   --f-barber: "Lilita One", "Arial Rounded MT Bold", sans-serif;
   --f-oneboo: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+  --f-paperfling: "Alfa Slab One", "American Typewriter", Rockwell, Georgia, serif;
   --f-torches: "Pirata One", "Luminari", Georgia, serif;
   --f-sugar: "Baloo 2", "Arial Rounded MT Bold", sans-serif;
 
@@ -48,7 +49,8 @@ html.gl [data-theme] { background: transparent; }
 [data-theme="castle"]     { --bg: #14112e; --ink: #fff1dc; --soft: rgba(255, 241, 220, .78); --line: rgba(255, 241, 220, .22); --accent: #ffa63d; --on-accent: #221003; --font-game: var(--f-castle); --ts: 6.6; --lh: .98; }
 [data-theme="raccoon"]    { --bg: #bfe6fb; --ink: #14283a; --soft: rgba(20, 40, 58, .8); --line: rgba(20, 40, 58, .25); --accent: #b2500a; --on-accent: #fff3da; --font-game: var(--f-raccoon); --ts: 8.4; --lh: .92; }
 [data-theme="barber"]     { --bg: #8fdccb; --ink: #12302a; --soft: rgba(18, 48, 42, .82); --line: rgba(18, 48, 42, .26); --accent: #b3261a; --on-accent: #fff0e6; --font-game: var(--f-barber); --ts: 6.4; --lh: 1; }
-[data-theme="oneboo"]     { --bg: #17173a; --ink: #eef0ff; --soft: rgba(238, 240, 255, .76); --line: rgba(238, 240, 255, .2); --accent: #ffd84a; --on-accent: #231b00; --font-game: var(--f-oneboo); --ts: 9.4; --lh: 1; }
+[data-theme="oneboo"]     { --bg: #17173a; --ink: #eef0ff; --soft: rgba(238, 240, 255, .8); --line: rgba(238, 240, 255, .22); --accent: #8ff0d2; --on-accent: #10203a; --font-game: var(--f-oneboo); --ts: 9.4; --lh: 1; }
+[data-theme="paperfling"] { --bg: #9ad6f2; --ink: #14233f; --soft: rgba(20, 35, 63, .84); --line: rgba(20, 35, 63, .26); --accent: #c9302a; --on-accent: #fff8ea; --font-game: var(--f-paperfling); --ts: 7.6; --lh: 1; }
 [data-theme="torches"]    { --bg: #100c08; --ink: #ffe9cf; --soft: rgba(255, 233, 207, .74); --line: rgba(255, 233, 207, .2); --accent: #ff8f2a; --on-accent: #1d0d00; --font-game: var(--f-torches); --ts: 10.5; --lh: .9; }
 [data-theme="sugar"]      { --bg: #f6d3f1; --ink: #47204f; --soft: rgba(71, 32, 79, .82); --line: rgba(71, 32, 79, .24); --accent: #a3237e; --on-accent: #fff1fb; --font-game: var(--f-sugar); --ts: 9.2; --lh: .92; }
 
@@ -227,6 +229,7 @@ main:focus { outline: none; }
   letter-spacing: -.01em; margin-block: .1em .05em; max-width: 100%;
 }
 .world__title small { display: block; font-size: .42em; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-top: .35em; }
+[data-theme="paperfling"] .world__title { font-weight: 400; letter-spacing: 0; }
 [data-theme="raccoon"] .world__title { font-style: italic; font-weight: 900; letter-spacing: -.03em; }
 [data-theme="sugar"] .world__title { font-weight: 800; }
 [data-theme="monsters"] .world__title { text-shadow: .06em .06em 0 rgba(0, 0, 0, .55); }
@@ -331,9 +334,22 @@ html.still .hero__title .ch { transition: none; }
 [data-theme="sb-leaf"]  { --bg: #dff1c6; --ink: #17351f; --soft: rgba(23, 53, 31, .84); --line: rgba(23, 53, 31, .24); --accent: #1c7a45; --on-accent: #f6ffe9; }
 [data-theme="sb-space"] { --bg: #1d1642; --ink: #f3efff; --soft: rgba(243, 239, 255, .82); --line: rgba(243, 239, 255, .22); --accent: #ffc45a; --on-accent: #2a1a05; }
 [data-theme="sb-petal"] { --bg: #fbe3ec; --ink: #3d1a36; --soft: rgba(61, 26, 54, .84); --line: rgba(61, 26, 54, .24); --accent: #b0306a; --on-accent: #fff3f7; }
+[data-theme="ob-lamp"]  { --bg: #fde9c9; --ink: #2a1d4a; --soft: rgba(42, 29, 74, .84); --line: rgba(42, 29, 74, .24); --accent: #7a35a8; --on-accent: #fff6e6; }
+[data-theme="ob-hotel"] { --bg: #3a1838; --ink: #ffeef6; --soft: rgba(255, 238, 246, .82); --line: rgba(255, 238, 246, .22); --accent: #ffd84a; --on-accent: #2a1a05; }
+[data-theme="ob-mint"]  { --bg: #d6f5ea; --ink: #17173a; --soft: rgba(23, 23, 58, .84); --line: rgba(23, 23, 58, .24); --accent: #4a3fc0; --on-accent: #f3f1ff; }
+[data-theme="ob-night"] { --bg: #101028; --ink: #eef0ff; --soft: rgba(238, 240, 255, .8); --line: rgba(238, 240, 255, .22); --accent: #8ff0d2; --on-accent: #10203a; }
+[data-theme="pf-lawn"]  { --bg: #1f6b3a; --ink: #fbf6e6; --soft: rgba(251, 246, 230, .86); --line: rgba(251, 246, 230, .26); --accent: #ffd23f; --on-accent: #23200a; }
+[data-theme="pf-paper"] { --bg: #f6f0df; --ink: #1c1a17; --soft: rgba(28, 26, 23, .84); --line: rgba(28, 26, 23, .26); --accent: #c9302a; --on-accent: #fff8ea; }
+[data-theme="pf-road"]  { --bg: #27365a; --ink: #f4f1e6; --soft: rgba(244, 241, 230, .82); --line: rgba(244, 241, 230, .22); --accent: #ffb020; --on-accent: #241a05; }
+[data-theme="pf-sand"]  { --bg: #f3e2b3; --ink: #14233f; --soft: rgba(20, 35, 63, .84); --line: rgba(20, 35, 63, .26); --accent: #1f5fd0; --on-accent: #f4f8ff; }
 .gp { --f-head: var(--f-outroll); }
 .gp--pals { --f-head: var(--f-doublepals); }
 .gp--bloom { --f-head: var(--f-spinbloom); }
+.gp--boo { --f-head: var(--f-oneboo); }
+.gp--fling { --f-head: var(--f-paperfling); }
+.gp.gp--fling h1, .gp.gp--fling h2, .gp.gp--fling h3, .gp--fling .gp-tag, .gp--fling .gp-quote, .gp--fling .gp-faq summary { font-weight: 400; letter-spacing: 0; }
+.gp--fling .gp-hero h1 { font-size: clamp(2.6rem, 9.2vw, 8rem); line-height: 1; }
+.gp--fling .gp-tag { margin-top: .5em; }
 .gp section { padding-block: clamp(4.5rem, 12vh, 8.5rem); overflow-x: clip; }
 .gp h1, .gp h2, .gp h3 { font-family: var(--f-head); font-weight: 900; letter-spacing: -.025em; text-wrap: balance; }
 .gp h2 { font-size: clamp(2rem, 5.4vw, 4.4rem); line-height: 1.02; }
