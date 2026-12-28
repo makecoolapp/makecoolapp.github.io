@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Half Zoo — a free fold-and-draw game for iPhone and iPad</title>
+<meta name="description" content="Half Zoo is a free drawing game for iPhone and iPad. You draw the top half of an animal, someone else draws the bottom, and nobody sees the whole picture until the page opens. Play together on one device or with the computer. No ads, no purchases, works offline.">
+<meta name="theme-color" content="#f29b7b">
+<link rel="canonical" href="https://makecool.app/halfzoo.html">
+<meta property="og:title" content="Half Zoo">
+<meta property="og:description" content="Fold, doodle, imagine, giggle. You draw the top, someone else draws the bottom, and the page opens on a funny little animal nobody expected. Free for iPhone and iPad, no ads, offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makecool.app/halfzoo.html">
+<meta property="og:image" content="https://makecool.app/assets/img/halfzoo-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6852611614">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Half Zoo",
+  "url": "https://makecool.app/halfzoo.html",
+  "image": "https://makecool.app/assets/img/halfzoo-og.jpg",
+  "description": "Half Zoo is the paper game where you fold the page in half. You draw the top half of an animal and let a few lines cross the fold. Someone else sees only the line ends and draws the bottom. Nobody sees the whole picture until the page opens.",
+  "genre": ["Drawing game", "Family game", "Party game"],
+  "gamePlatform": ["iPhone", "iPad"],
+  "operatingSystem": "iOS 17.0 or later, iPadOS 17.0 or later",
+  "applicationCategory": "GameApplication",
+  "playMode": ["SinglePlayer", "MultiPlayer"],
+  "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2 },
+  "inLanguage": ["en", "ru", "de", "es", "fr", "it", "ja", "ko", "pt-BR", "tr", "zh-Hans"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "url": "https://apps.apple.com/app/half-zoo/id6852611614" },
+  "author": { "@type": "Organization", "name": "MakeCool", "url": "https://makecool.app/" },
+  "installUrl": "https://apps.apple.com/app/half-zoo/id6852611614",
+  "publisher": { "@type": "Organization", "name": "MakeCool", "url": "https://makecool.app/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is Half Zoo free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Half Zoo is free, with no ads and no in-app purchases." } },
+    { "@type": "Question", "name": "Does Half Zoo need an internet connection?", "acceptedAnswer": { "@type": "Answer", "text": "No. Half Zoo plays fully offline and has no account or sign-in." } },
+    { "@type": "Question", "name": "How do you play Half Zoo?", "acceptedAnswer": { "@type": "Answer", "text": "Draw the top half of an animal and let a few lines cross the fold. The page folds over and hides your drawing. The next artist sees only the little line ends and draws the bottom from there. Then the page opens and you meet the animal nobody expected." } },
+    { "@type": "Question", "name": "Do I need to know how to draw to play Half Zoo?", "acceptedAnswer": { "@type": "Answer", "text": "No. There are no mistakes here: the wobblier the lines, the sweeter the creature. You can undo the last line or clear the page and start over." } },
+    { "@type": "Question", "name": "Can I play Half Zoo alone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. In Draw the bottom, the computer has drawn the top and hidden it, and you finish the animal. In Draw the top, you start and the computer finishes your animal. Two players share one device and pass it on." } },
+    { "@type": "Question", "name": "Where do the drawings in Half Zoo go?", "acceptedAnswer": { "@type": "Answer", "text": "Every finished animal is saved to the album on your device. You can share any of them as a picture." } },
+    { "@type": "Question", "name": "Which devices and languages does Half Zoo support?", "acceptedAnswer": { "@type": "Answer", "text": "Half Zoo runs on iPhone and iPad, in portrait. It is available in English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish and Simplified Chinese." } },
+    { "@type": "Question", "name": "Does Half Zoo collect any data?", "acceptedAnswer": { "@type": "Answer", "text": "No. Half Zoo collects no data. Drawings and settings are stored on your device only." } }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0a24'/%3E%3Ccircle cx='24' cy='26' r='14' fill='%23ff3d81'/%3E%3Ccircle cx='42' cy='40' r='14' fill='%23ffb21e'/%3E%3Ccircle cx='40' cy='22' r='9' fill='%232b3bff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="makecool.app home"><span class="nav__mark"></span>makecool<b>.app</b></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy</a>
+    <button type="button" class="nav__motion" aria-label="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>Motion</span></button>
+  </nav>
+</header>
+
+<main class="gp gp--zoo" id="top" tabindex="-1">
+
+  <section class="gp-hero" data-theme="halfzoo">
+    <div class="wrap">
+      <div class="gp-hero__top">
+        <img class="gp-icon" src="assets/img/halfzoo-icon.webp" width="360" height="360" alt="Half Zoo app icon: a sheet of paper with an orange cat waving above the fold line and a fish tail drawn in outline below it">
+        <div>
+          <h1>Half Zoo</h1>
+          <p class="gp-tag">Fold, doodle, imagine, giggle.</p>
+        </div>
+      </div>
+      <div class="gp-hero__body">
+        <p class="lead">Half Zoo is a drawing game for iPhone and iPad, the paper game where you fold the page in half. You draw the top of an animal, someone else draws the bottom, and nobody sees the whole picture until the page opens.</p>
+        <div class="gp-hero__side">
+          <p class="gp-chips"><span class="chip"><svg><use href="#i-phone"/></svg>iPhone</span><span class="chip"><svg><use href="#i-pad"/></svg>iPad</span><span class="chip">Drawing</span><span class="chip">Two players</span><span class="chip">Free</span></p>
+          <a class="btn" href="https://apps.apple.com/app/half-zoo/id6852611614" data-magnetic>Download on the App Store <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="gp-phones" data-reveal>
+        <div class="device device--phone"><img src="assets/img/halfzoo-1.webp" width="640" height="1391" alt="Half Zoo: an opened page with a purple owl on long frog legs, painted in watercolor, under the words The top half was: Owl"></div>
+        <div class="device device--phone"><img src="assets/img/halfzoo-pass.webp" width="640" height="1391" alt="Half Zoo: the page is folded, only two short line ends peek out below the fold, and a card says Pass it to Player 2 with a button I'm Player 2"></div>
+        <div class="device device--phone"><img src="assets/img/halfzoo-2.webp" width="640" height="1391" alt="Half Zoo: an opened page with a pink lion's head in a yellow mane on a blue fish tail, under the words The bottom half is: Fish"></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-theme="hz-paper">
+    <div class="wrap">
+      <p class="eyebrow">How to play</p>
+      <h2 data-reveal>Draw. Fold. Open.</h2>
+      <ol class="gp-steps">
+        <li data-reveal><h3>Draw</h3><p>Draw the top half of an animal and let a few lines cross the fold.</p></li>
+        <li data-reveal><h3>Fold</h3><p>The page folds over and hides your drawing. The next artist sees only the little line ends and draws the bottom from there.</p></li>
+        <li data-reveal><h3>Open</h3><p>The page opens. Look, a giraffe's neck on frog legs! Or an owl with a fish tail.</p></li>
+      </ol>
+      <p class="gp-quote" data-reveal>You don't need to know how to draw. The wobblier the lines, the sweeter the creature.</p>
+    </div>
+  </section>
+
+  <section data-theme="hz-night">
+    <div class="wrap">
+      <div class="gp-split">
+        <div>
+          <p class="eyebrow">Three ways to play</p>
+          <h2 data-reveal>Together, or with the computer.</h2>
+          <p class="lead" data-reveal>Two players share one device. The game folds the page and asks you to pass it on. No peeking!</p>
+          <p data-reveal>On your own, the computer draws the other half: it starts an animal for you to finish, or finishes the one you started.</p>
+        </div>
+        <div class="gp-phone" data-reveal>
+          <div class="device device--phone"><img src="assets/img/halfzoo-top.webp" width="640" height="1391" alt="Half Zoo: the top half of an elephant drawn on the page with a few lines crossing the dotted fold line, and a grey lower half marked The computer draws here" loading="lazy"></div>
+        </div>
+      </div>
+      <ul class="gp-list" data-reveal>
+        <li>Two players: one draws the top, one the bottom. It is lovely to play together with children</li>
+        <li>Draw the bottom: the computer has drawn the top and hidden it. You finish the animal and then find out what it was</li>
+        <li>Draw the top: you start, and the computer finishes your animal</li>
+        <li>A lively brush: draw slowly for a thicker line, quickly for a thinner one</li>
+        <li>Undo the last line, or clear the page and start over</li>
+        <li>Calm music and gentle sounds that you can switch off</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-theme="hz-wash">
+    <div class="wrap">
+      <div class="gp-split">
+        <div>
+          <p class="eyebrow">Watercolor and the album</p>
+          <h2 data-reveal>Then the paint spreads all by itself.</h2>
+          <p class="lead" data-reveal>When the page opens, watercolor flows through the drawing, and the two halves become one funny little animal.</p>
+          <p data-reveal>Every finished animal is saved to the album. Share any of them as a picture.</p>
+        </div>
+        <div class="gp-phone" data-reveal>
+          <div class="device device--phone"><img src="assets/img/halfzoo-album.webp" width="640" height="1391" alt="Half Zoo album: six finished drawings on paper cards, among them a giraffe on bird legs, a lion on a snake's tail and a bear with a fish tail" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-theme="hz-teal">
+    <div class="wrap">
+      <p class="eyebrow">The small print</p>
+      <h2 data-reveal>Free, calm and offline.</h2>
+      <p class="lead" style="margin-top:1.2rem" data-reveal>Half Zoo is free: no ads, no in-app purchases, no account and no data collection. It plays without an internet connection.</p>
+
+      <dl class="gp-facts">
+        <div><dt>Name</dt><dd>Half Zoo</dd></div>
+        <div><dt>Genre</dt><dd>Fold-and-draw game</dd></div>
+        <div><dt>Platforms</dt><dd>iPhone and iPad (portrait)</dd></div>
+        <div><dt>Price</dt><dd>Free. No ads, no in-app purchases</dd></div>
+        <div><dt>Players</dt><dd>1 or 2, on one device</dd></div>
+        <div><dt>Internet</dt><dd>Not needed</dd></div>
+        <div><dt>Languages</dt><dd>English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish, Simplified Chinese</dd></div>
+        <div><dt>Made by</dt><dd>MakeCool · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></dd></div>
+      </dl>
+
+      <div class="gp-faq">
+        <h2>Questions</h2>
+        <details open><summary>Is Half Zoo free?</summary><p>Yes. Half Zoo is free, with no ads and no in-app purchases.</p></details>
+        <details><summary>Does it need an internet connection?</summary><p>No. Half Zoo plays fully offline and has no account or sign-in.</p></details>
+        <details><summary>How do you play?</summary><p>Draw the top half of an animal and let a few lines cross the fold. The page folds over and hides your drawing. The next artist sees only the little line ends and draws the bottom from there. Then the page opens and you meet the animal nobody expected.</p></details>
+        <details><summary>Do I need to know how to draw?</summary><p>No. There are no mistakes here: the wobblier the lines, the sweeter the creature. You can undo the last line or clear the page and start over.</p></details>
+        <details><summary>Can I play alone?</summary><p>Yes. In Draw the bottom, the computer has drawn the top and hidden it, and you finish the animal. In Draw the top, you start and the computer finishes your animal. Two players share one device and pass it on.</p></details>
+        <details><summary>Where do my drawings go?</summary><p>Every finished animal is saved to the album on your device. You can share any of them as a picture.</p></details>
+        <details><summary>Which devices and languages are supported?</summary><p>Half Zoo runs on iPhone and iPad, in portrait. It is available in English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish and Simplified Chinese.</p></details>
+        <details><summary>Does Half Zoo collect any data?</summary><p>No. Half Zoo collects no data. Drawings and settings are stored on your device only. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" data-theme="contact">
+    <div class="wrap contact__in">
+      <h2 class="contact__title" style="font-family:var(--f-display)">More games are on the way.</h2>
+      <a class="btn" href="index.html" data-magnetic>Back to makecool.app</a>
+    </div>
+    <footer class="wrap footer">
+      <span>© 2026 MakeCool</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </section>
+
+</main>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

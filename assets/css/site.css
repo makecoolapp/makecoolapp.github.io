@@ -18,6 +18,7 @@
   --f-raccoon: "Fraunces", Georgia, serif;
   --f-barber: "Lilita One", "Arial Rounded MT Bold", sans-serif;
   --f-oneboo: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+  --f-halfzoo: "Lora", Cochin, Baskerville, Georgia, serif;
   --f-paperfling: "Alfa Slab One", "American Typewriter", Rockwell, Georgia, serif;
   --f-torches: "Pirata One", "Luminari", Georgia, serif;
   --f-sugar: "Baloo 2", "Arial Rounded MT Bold", sans-serif;
@@ -50,6 +51,7 @@ html.gl [data-theme] { background: transparent; }
 [data-theme="raccoon"]    { --bg: #bfe6fb; --ink: #14283a; --soft: rgba(20, 40, 58, .8); --line: rgba(20, 40, 58, .25); --accent: #b2500a; --on-accent: #fff3da; --font-game: var(--f-raccoon); --ts: 8.4; --lh: .92; }
 [data-theme="barber"]     { --bg: #8fdccb; --ink: #12302a; --soft: rgba(18, 48, 42, .82); --line: rgba(18, 48, 42, .26); --accent: #b3261a; --on-accent: #fff0e6; --font-game: var(--f-barber); --ts: 6.4; --lh: 1; }
 [data-theme="oneboo"]     { --bg: #17173a; --ink: #eef0ff; --soft: rgba(238, 240, 255, .8); --line: rgba(238, 240, 255, .22); --accent: #8ff0d2; --on-accent: #10203a; --font-game: var(--f-oneboo); --ts: 9.4; --lh: 1; }
+[data-theme="halfzoo"]    { --bg: #f29b7b; --ink: #211c4a; --soft: rgba(33, 28, 74, .86); --line: rgba(33, 28, 74, .28); --accent: #33279a; --on-accent: #fff6e4; --font-game: var(--f-halfzoo); --ts: 9; --lh: 1; }
 [data-theme="paperfling"] { --bg: #9ad6f2; --ink: #14233f; --soft: rgba(20, 35, 63, .84); --line: rgba(20, 35, 63, .26); --accent: #c9302a; --on-accent: #fff8ea; --font-game: var(--f-paperfling); --ts: 7.6; --lh: 1; }
 [data-theme="torches"]    { --bg: #100c08; --ink: #ffe9cf; --soft: rgba(255, 233, 207, .74); --line: rgba(255, 233, 207, .2); --accent: #ff8f2a; --on-accent: #1d0d00; --font-game: var(--f-torches); --ts: 10.5; --lh: .9; }
 [data-theme="sugar"]      { --bg: #f6d3f1; --ink: #47204f; --soft: rgba(71, 32, 79, .82); --line: rgba(71, 32, 79, .24); --accent: #a3237e; --on-accent: #fff1fb; --font-game: var(--f-sugar); --ts: 9.2; --lh: .92; }
@@ -229,6 +231,7 @@ main:focus { outline: none; }
   letter-spacing: -.01em; margin-block: .1em .05em; max-width: 100%;
 }
 .world__title small { display: block; font-size: .42em; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-top: .35em; }
+[data-theme="halfzoo"] .world__title { font-style: italic; font-weight: 700; letter-spacing: -.01em; }
 [data-theme="paperfling"] .world__title { font-weight: 400; letter-spacing: 0; }
 [data-theme="raccoon"] .world__title { font-style: italic; font-weight: 900; letter-spacing: -.03em; }
 [data-theme="sugar"] .world__title { font-weight: 800; }
@@ -342,11 +345,18 @@ html.still .hero__title .ch { transition: none; }
 [data-theme="pf-paper"] { --bg: #f6f0df; --ink: #1c1a17; --soft: rgba(28, 26, 23, .84); --line: rgba(28, 26, 23, .26); --accent: #c9302a; --on-accent: #fff8ea; }
 [data-theme="pf-road"]  { --bg: #27365a; --ink: #f4f1e6; --soft: rgba(244, 241, 230, .82); --line: rgba(244, 241, 230, .22); --accent: #ffb020; --on-accent: #241a05; }
 [data-theme="pf-sand"]  { --bg: #f3e2b3; --ink: #14233f; --soft: rgba(20, 35, 63, .84); --line: rgba(20, 35, 63, .26); --accent: #1f5fd0; --on-accent: #f4f8ff; }
+[data-theme="hz-paper"] { --bg: #fcf5e0; --ink: #211c4a; --soft: rgba(33, 28, 74, .84); --line: rgba(33, 28, 74, .24); --accent: #c9472b; --on-accent: #fff6e4; }
+[data-theme="hz-night"] { --bg: #171a45; --ink: #fdf5e0; --soft: rgba(253, 245, 224, .82); --line: rgba(253, 245, 224, .22); --accent: #ffcc5c; --on-accent: #241a05; }
+[data-theme="hz-wash"]  { --bg: #d9d2f6; --ink: #211c4a; --soft: rgba(33, 28, 74, .84); --line: rgba(33, 28, 74, .24); --accent: #5a3fc0; --on-accent: #f6f2ff; }
+[data-theme="hz-teal"]  { --bg: #14465a; --ink: #fdf5e0; --soft: rgba(253, 245, 224, .84); --line: rgba(253, 245, 224, .24); --accent: #ffcc5c; --on-accent: #241a05; }
 .gp { --f-head: var(--f-outroll); }
 .gp--pals { --f-head: var(--f-doublepals); }
 .gp--bloom { --f-head: var(--f-spinbloom); }
 .gp--boo { --f-head: var(--f-oneboo); }
 .gp--fling { --f-head: var(--f-paperfling); }
+.gp--zoo { --f-head: var(--f-halfzoo); }
+.gp--zoo .gp-hero h1 { line-height: 1.12; }
+.gp.gp--zoo h1, .gp.gp--zoo h2, .gp.gp--zoo h3, .gp--zoo .gp-tag, .gp--zoo .gp-quote, .gp--zoo .gp-faq summary { font-style: italic; font-weight: 700; letter-spacing: -.01em; }
 .gp.gp--fling h1, .gp.gp--fling h2, .gp.gp--fling h3, .gp--fling .gp-tag, .gp--fling .gp-quote, .gp--fling .gp-faq summary { font-weight: 400; letter-spacing: 0; }
 .gp--fling .gp-hero h1 { font-size: clamp(2.6rem, 9.2vw, 8rem); line-height: 1; }
 .gp--fling .gp-tag { margin-top: .5em; }
