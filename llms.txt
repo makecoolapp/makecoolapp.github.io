@@ -1,6 +1,6 @@
 # MakeCool (makecool.app)
 
-> MakeCool is an independent game studio making desktop and mobile games for Mac, iPhone and iPad.
+> MakeCool is an independent game studio making games for iPhone and iPad.
 
 ## Games
 

@@ -189,18 +189,16 @@ main:focus { outline: none; }
 .hero__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; }
 .hero__lead { font: 500 clamp(1.1rem, 1rem + .7vw, 1.6rem)/1.35 var(--f-body); max-width: 27em; text-wrap: balance; text-shadow: 0 1px 24px rgba(12, 10, 36, .55); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: .8rem; }
-.hero__hint { font: 400 .74rem/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); display: none; }
-@media (hover: hover) { html.gl .hero__hint { display: block; } }
 
 /* ── Lobby ── */
 .lobby { padding-block: clamp(1rem, 4vh, 3rem) clamp(4rem, 10vh, 8rem); overflow-x: clip; }
-.marquee { border-block: 1.5px solid var(--line); padding-block: 1.1rem; overflow: hidden; }
-.marquee__track { display: flex; align-items: center; gap: 2.2rem; width: max-content; animation: marquee 46s linear infinite; font-size: clamp(1.5rem, 3.2vw, 2.7rem); line-height: 1; white-space: nowrap; }
-.marquee__track i { width: .42em; height: .42em; background: var(--accent); rotate: 45deg; flex: none; }
-.marquee:hover .marquee__track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 .lobby__in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; padding-top: clamp(4rem, 12vh, 9rem); }
 .lobby__side { display: grid; gap: 1.8rem; }
+/* Названия игр — ссылки к их секциям; каждое своим шрифтом. Список неподвижный: всё, что похоже на ссылку, должно нажиматься. */
+.jump { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem clamp(1.2rem, 2.6vw, 2.4rem); padding-top: clamp(1rem, 3vh, 2rem); border-top: 1.5px solid var(--line); font-size: clamp(1.3rem, 2.2vw, 2rem); line-height: 1.15; font-synthesis: none; }
+.jump a { min-height: 48px; display: inline-flex; align-items: center; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .3em; text-decoration-color: var(--line); transition: color .25s, text-decoration-color .25s; }
+.jump a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.jump a[href="#half-zoo"] { font-style: italic; }
 .filter { display: inline-flex; flex-wrap: wrap; gap: .5rem; }
 .filter__btn {
   display: inline-flex; align-items: center; gap: .55em; cursor: pointer;
@@ -286,6 +284,13 @@ main:focus { outline: none; }
 .contact { min-height: 72svh; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding-block: clamp(6rem, 16vh, 10rem) calc(1.6rem + env(safe-area-inset-bottom, 0px)); }
 .contact__in { display: grid; gap: 1.6rem; justify-items: start; }
 .contact__title { font: 900 clamp(2.6rem, 10.4vw, 11rem)/.9 var(--f-display); letter-spacing: -.06em; text-wrap: balance; max-width: 9em; }
+.more { list-style: none; padding: 0; margin: 0; justify-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; }
+.more__card { display: flex; align-items: center; gap: 1rem; padding: .8rem 1.1rem .8rem .8rem; border: 1.5px solid var(--line); border-radius: 1.5rem; text-decoration: none; transition: background .25s, border-color .25s; }
+.more__card:hover { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.more__card img { width: 64px; height: 64px; border-radius: 22.5%; flex: none; }
+.more__card span { display: grid; gap: .3rem; min-width: 0; }
+.more__card b { font: 700 1.12rem/1.15 var(--f-body); }
+.more__card small { font: 500 .7rem/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
 .contact__mail { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 1rem; }
 .mail { font: 700 clamp(1.3rem, 4.2vw, 3.4rem)/1.1 var(--f-display); letter-spacing: -.035em; text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .16em; overflow-wrap: anywhere; }
 .mail:hover { text-decoration-style: wavy; }
@@ -312,14 +317,14 @@ main:focus { outline: none; }
   .hero__app { margin-left: .6em; }
 }
 @media (max-width: 520px) {
-  .nav__links a:first-child { display: none; }
+  .nav__links a:not(.nav__keep) { display: none; }
   .hero__cta .btn { flex: 1 1 auto; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee__track, .pulse { animation: none; }
+  .pulse { animation: none; }
 }
-html.still .marquee__track, html.still .pulse { animation-play-state: paused; }
+html.still .pulse { animation-play-state: paused; }
 html.still .hero__title .ch { transition: none; }
 @media (max-width: 520px) {
   .nav__motion span { display: none; }

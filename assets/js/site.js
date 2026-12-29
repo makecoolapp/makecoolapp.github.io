@@ -436,7 +436,7 @@ void main(){
   if ($('.hero')) {
   gsap.from('.hero__title .ch', { yPercent: 110, rotate: () => gsap.utils.random(-14, 14), opacity: 0, duration: 1.1, ease: 'back.out(1.5)', stagger: 0.055, delay: 0.15, clearProps: 'transform,opacity' });
   gsap.from('.hero__app', { scale: 0, rotate: -40, duration: 0.8, ease: 'back.out(2.4)', delay: 0.95 });
-  gsap.from('.hero .eyebrow, .hero__lead, .hero__cta, .hero__hint', { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.7 });
+  gsap.from('.hero .eyebrow, .hero__lead, .hero__cta', { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.7 });
   gsap.to('.hero__title', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   }
