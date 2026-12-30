@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Square Wheels — a free wobbly hill race for iPhone and iPad</title>
+<meta name="description" content="Square Wheels is a free hill racing game for iPhone and iPad, coming soon to the App Store. Race a soft, wobbly car against two rivals and swap between five kinds of wheels on the fly: small for hills, big for holes, square for stairs, paddles for water. No ads, no purchases, works offline.">
+<meta name="theme-color" content="#b12f29">
+<link rel="canonical" href="https://makecool.app/squarewheels.html">
+<meta property="og:title" content="Square Wheels">
+<meta property="og:description" content="Race, and swap wheels on the fly. A free wobbly hill race for iPhone and iPad: five wheels, 8 levels and a rally, no ads, no purchases, offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makecool.app/squarewheels.html">
+<meta property="og:image" content="https://makecool.app/assets/img/squarewheels-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Square Wheels",
+  "url": "https://makecool.app/squarewheels.html",
+  "image": "https://makecool.app/assets/img/squarewheels-og.jpg",
+  "description": "Square Wheels is a hill racing game on a soft, wobbly car. You race two computer rivals and swap between five kinds of wheels while driving: small for steep climbs, medium for everything, big for holes and ball pits, square for stairs and paddle wheels for water. There are 8 levels with up to three stars each and a three-stage rally.",
+  "genre": ["Racing", "Hill climb racing", "Physics game", "Casual game"],
+  "gamePlatform": ["iPhone", "iPad"],
+  "operatingSystem": "iOS 17.2 or later, iPadOS 17.2 or later",
+  "applicationCategory": "GameApplication",
+  "playMode": "SinglePlayer",
+  "numberOfPlayers": { "@type": "QuantitativeValue", "value": 1 },
+  "inLanguage": ["en", "ru", "de", "es", "fr", "it", "ja", "ko", "pt-BR", "tr", "zh-Hans"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "MakeCool", "url": "https://makecool.app/" },
+  "publisher": { "@type": "Organization", "name": "MakeCool", "url": "https://makecool.app/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "When does Square Wheels come out?", "acceptedAnswer": { "@type": "Answer", "text": "Soon. Square Wheels is on its way to the App Store, and this page will get a download button the day it is out." } },
+    { "@type": "Question", "name": "Is Square Wheels free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Square Wheels is free, with no ads and no in-app purchases." } },
+    { "@type": "Question", "name": "Does Square Wheels need an internet connection?", "acceptedAnswer": { "@type": "Answer", "text": "No. Square Wheels plays fully offline and has no account or sign-in." } },
+    { "@type": "Question", "name": "Why would a car need square wheels?", "acceptedAnswer": { "@type": "Answer", "text": "Because of stairs. Round wheels bump and stall on a staircase, and square ones gallop right up it. Each of the five wheels has a road it loves: small for steep climbs, medium for everything, big for holes and ball pits, square for stairs, paddles for water." } },
+    { "@type": "Question", "name": "Who do I race against in Square Wheels?", "acceptedAnswer": { "@type": "Answer", "text": "Two computer rivals. They drive the same road and swap wheels by the same rules as you." } },
+    { "@type": "Question", "name": "Which devices and languages does Square Wheels support?", "acceptedAnswer": { "@type": "Answer", "text": "Square Wheels runs on iPhone (landscape) and iPad. It is available in English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish and Simplified Chinese." } },
+    { "@type": "Question", "name": "Does Square Wheels collect any data?", "acceptedAnswer": { "@type": "Answer", "text": "No. Square Wheels collects no data. Progress and settings are stored on your device only." } }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0a24'/%3E%3Ccircle cx='24' cy='26' r='14' fill='%23ff3d81'/%3E%3Ccircle cx='42' cy='40' r='14' fill='%23ffb21e'/%3E%3Ccircle cx='40' cy='22' r='9' fill='%232b3bff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="makecool.app home"><span class="nav__mark"></span>makecool<b>.app</b></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a class="nav__keep" href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <button type="button" class="nav__motion" aria-label="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>Motion</span></button>
+  </nav>
+</header>
+
+<main class="gp gp--wheels" id="top" tabindex="-1">
+
+  <section class="gp-hero" data-theme="squarewheels">
+    <div class="wrap">
+      <div class="gp-hero__top">
+        <img class="gp-icon" src="assets/img/squarewheels-icon.webp" width="360" height="360" alt="Square Wheels app icon: a laughing driver in a yellow helmet taking a red car with square wheels up a staircase at sunset">
+        <div>
+          <h1>Square Wheels</h1>
+          <p class="gp-tag">Race, and swap wheels on the fly.</p>
+        </div>
+      </div>
+      <div class="gp-hero__body">
+        <p class="lead">Square Wheels is a silly hill race for iPhone and iPad. The car is soft and wobbly, two rivals line up beside you, and you change wheels while you drive. Pick the right ones in time and a flight of stairs becomes a shortcut.</p>
+        <div class="gp-hero__side">
+          <p class="gp-chips"><span class="chip"><svg><use href="#i-phone"/></svg>iPhone</span><span class="chip"><svg><use href="#i-pad"/></svg>iPad</span><span class="chip">Hill racing</span><span class="chip">Free</span></p>
+          <!--appstore--><span class="gp-soon"><span class="pulse"></span>Coming soon to the App Store</span><!--/appstore-->
+        </div>
+      </div>
+      <div class="gp-wide" data-reveal>
+        <img src="assets/img/squarewheels-1.webp" width="1800" height="828" alt="Square Wheels: a red car with the number 7 climbing a grassy staircase on square wheels at sunset, with Brake and Gas pedals and five wheel buttons along the bottom">
+      </div>
+    </div>
+  </section>
+
+  <section data-theme="sw-night">
+    <div class="wrap">
+      <p class="eyebrow">How to play</p>
+      <h2 data-reveal>Gas, brake, five wheels.</h2>
+      <ol class="gp-steps">
+        <li data-reveal><h3>Drive</h3><p>Gas is on the right, brake on the left. In the air the pedals tilt the car: gas lifts the nose, brake drops it.</p></li>
+        <li data-reveal><h3>Read the road</h3><p>Signs by the road warn you what is coming. On the first levels they also show which wheels fit. After that, the choice is yours.</p></li>
+        <li data-reveal><h3>Swap</h3><p>Tap one of the five wheel buttons and the car changes wheels on the spot, without losing speed.</p></li>
+      </ol>
+      <p class="gp-quote" data-reveal>Wrecked it? Tap the wrench and you are back on your wheels.</p>
+    </div>
+  </section>
+
+  <section data-theme="sw-day">
+    <div class="wrap">
+      <p class="eyebrow">The road</p>
+      <h2 data-reveal>Five wheels. One tap each.</h2>
+      <p class="lead" style="margin-top:1.2rem" data-reveal>Small wheels for steep climbs, medium for everything, big for holes and ball pits, square for stairs, paddles for water. Every wheel has a road it loves and is clumsy on the rest.</p>
+      <ul class="gp-cards">
+        <li data-reveal><img src="assets/img/squarewheels-water.webp" width="1400" height="644" alt="Square Wheels: the red car and an orange rival rowing across a pond on paddle wheels on a bright day" loading="lazy"><h3>Water</h3><p>Put on the paddle wheels and the car rows across like a tiny steamboat.</p></li>
+        <li data-reveal><img src="assets/img/squarewheels-balls.webp" width="1400" height="644" alt="Square Wheels: the red car on big wheels ploughing through a pit of coloured balls at night, with an orange rival ahead on the hill" loading="lazy"><h3>Ball pits</h3><p>Pits full of bouncing balls, shared with your rivals. Big wheels wade through them.</p></li>
+        <li data-reveal><img src="assets/img/squarewheels-jump.webp" width="1400" height="644" alt="Square Wheels: the red car flying off a ramp over a chasm at dusk, its driver smiling in an emoji bubble" loading="lazy"><h3>Chasms</h3><p>No wheel will carry you over a chasm. Pick up speed and jump.</p></li>
+      </ul>
+      <ul class="gp-list" data-reveal>
+        <li>Forks in the road: carry your speed onto the high road, or roll down to the low one</li>
+        <li>A soft car that bends, squashes and crumples on every bump, and keeps going</li>
+        <li>A horn just for fun: the rivals flinch and the birds don't like it</li>
+        <li>A driver who reacts to everything in emoji</li>
+        <li>Sunset, day, dusk, night and dawn: the sky changes from level to level</li>
+        <li>Music, sound effects, and 11 languages</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-theme="sw-dusk">
+    <div class="wrap">
+      <div class="gp-split">
+        <div>
+          <p class="eyebrow">The races</p>
+          <h2 data-reveal>8 levels and a rally.</h2>
+          <p class="lead" data-reveal>Every level is a race against two computer rivals who swap wheels too, with up to three stars for a fast finish. The Sunday Rally is three long stages back to back, raced for your best total time.</p>
+          <p data-reveal>Square Wheels is free: no ads, no in-app purchases, no account and no data collection. It plays without an internet connection.</p>
+        </div>
+        <div class="gp-wide" data-reveal>
+          <img src="assets/img/squarewheels-levels.webp" width="1400" height="644" alt="Square Wheels menu: level cards called Splash Road, First Leap and Island Hopper with their stars, the tabs Levels and Rally, and the red car waiting below" loading="lazy">
+        </div>
+      </div>
+
+      <dl class="gp-facts">
+        <div><dt>Name</dt><dd>Square Wheels</dd></div>
+        <div><dt>Genre</dt><dd>Hill racing with wheel swapping</dd></div>
+        <div><dt>Platforms</dt><dd>iPhone (landscape) and iPad</dd></div>
+        <div><dt>Price</dt><dd>Free. No ads, no in-app purchases</dd></div>
+        <div><dt>Players</dt><dd>1, against two computer rivals</dd></div>
+        <div><dt>Internet</dt><dd>Not needed</dd></div>
+        <div><dt>Languages</dt><dd>English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish, Simplified Chinese</dd></div>
+        <div><dt>Made by</dt><dd>MakeCool · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></dd></div>
+      </dl>
+
+      <div class="gp-faq">
+        <h2>Questions</h2>
+        <details open><summary>When does it come out?</summary><p>Soon. Square Wheels is on its way to the App Store, and this page will get a download button the day it is out.</p></details>
+        <details><summary>Is Square Wheels free?</summary><p>Yes. Square Wheels is free, with no ads and no in-app purchases.</p></details>
+        <details><summary>Does it need an internet connection?</summary><p>No. Square Wheels plays fully offline and has no account or sign-in.</p></details>
+        <details><summary>Why square wheels?</summary><p>Because of stairs. Round wheels bump and stall on a staircase, and square ones gallop right up it. Each of the five wheels has a road it loves: small for steep climbs, medium for everything, big for holes and ball pits, square for stairs, paddles for water.</p></details>
+        <details><summary>Who do I race against?</summary><p>Two computer rivals. They drive the same road and swap wheels by the same rules as you.</p></details>
+        <details><summary>Which devices and languages are supported?</summary><p>Square Wheels runs on iPhone (landscape) and iPad, in English, Russian, German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), Turkish and Simplified Chinese.</p></details>
+        <details><summary>Does Square Wheels collect any data?</summary><p>No. Square Wheels collects no data. Progress and settings are stored on your device only. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" data-theme="contact">
+    <div class="wrap contact__in">
+      <h2>More games from MakeCool</h2>
+      <ul class="more">
+        <li><a class="more__card" href="spinbloom.html"><img src="assets/img/spinbloom-icon.webp" width="360" height="360" alt="" loading="lazy"><span><b>Spin Bloom</b><small>One-finger arcade</small></span></a></li>
+        <li><a class="more__card" href="oneboo.html"><img src="assets/img/oneboo-icon.webp" width="360" height="360" alt="" loading="lazy"><span><b>One Boo</b><small>Chain-reaction puzzle</small></span></a></li>
+        <li><a class="more__card" href="paperfling.html"><img src="assets/img/paperfling-icon.webp" width="360" height="360" alt="" loading="lazy"><span><b>Paper Fling</b><small>Swipe-to-throw arcade</small></span></a></li>
+        <li><a class="more__card" href="outroll.html"><img src="assets/img/outroll-icon.webp" width="360" height="360" alt="" loading="lazy"><span><b>Outroll</b><small>Dice strategy</small></span></a></li>
+        <li><a class="more__card" href="halfzoo.html"><img src="assets/img/halfzoo-icon.webp" width="360" height="360" alt="" loading="lazy"><span><b>Half Zoo</b><small>Fold-and-draw game</small></span></a></li>
+        <li><a class="more__card" href="doublepals.html"><img src="assets/img/doublepals-icon.webp" width="360" height="360" alt="" loading="lazy"><span><b>Double Pals</b><small>Monster puzzles</small></span></a></li>
+        <li><a class="more__card" href="gumluck.html"><img src="assets/img/gumluck-icon.webp" width="360" height="360" alt="" loading="lazy"><span><b>Gum Luck</b><small>Puzzle platformer</small></span></a></li>
+        <li><a class="more__card" href="sunnygloomy.html"><img src="assets/img/sunnygloomy-icon.webp" width="360" height="360" alt="" loading="lazy"><span><b>Sunny &amp; Gloomy</b><small>One-button platformer</small></span></a></li>
+      </ul>
+      <a class="btn" href="index.html#games" data-magnetic>All games <span aria-hidden="true">→</span></a>
+    </div>
+    <footer class="wrap footer">
+      <span>© 2026 MakeCool</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </section>
+
+</main>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

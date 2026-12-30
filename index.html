@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0a24'/%3E%3Ccircle cx='24' cy='26' r='14' fill='%23ff3d81'/%3E%3Ccircle cx='42' cy='40' r='14' fill='%23ffb21e'/%3E%3Ccircle cx='40' cy='22' r='9' fill='%232b3bff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Baloo+2:wght@800&family=Bungee&family=Chakra+Petch:wght@700&family=M+PLUS+Rounded+1c:wght@900&family=Fraunces:ital,wght@1,900&family=Fredoka:wght@700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lilita+One&family=Nunito:wght@900&family=Pirata+One&family=Lora:ital,wght@1,700&family=Silkscreen:wght@700&family=Unbounded:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Baloo+2:wght@800&family=Bungee&family=Chakra+Petch:wght@700&family=M+PLUS+Rounded+1c:wght@900&family=Fraunces:ital,wght@1,900&family=Fredoka:wght@700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lilita+One&family=Nunito:wght@900&family=Pirata+One&family=Lora:ital,wght@1,700&family=Silkscreen:wght@700&family=Titan+One&family=Unbounded:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -66,9 +66,9 @@
   <!-- ───────────── Lobby ───────────── -->
   <section class="lobby" id="games" data-theme="lobby">
     <div class="wrap lobby__in">
-      <h2 class="display">Six games.<br>No two alike.</h2>
+      <h2 class="display">Nine games.<br>No two alike.</h2>
       <div class="lobby__side">
-        <p class="lead">All free on the App Store. No ads, no accounts, and they play offline.</p>
+        <p class="lead">All free, for iPhone and iPad. No ads, no accounts, and they play offline. Six are out now, three are coming soon.</p>
       </div>
       <nav class="jump" aria-label="Jump to a game">
         <a href="#spin-bloom" style="font-family:var(--f-spinbloom)">Spin Bloom</a>
@@ -77,6 +77,9 @@
         <a href="#outroll" style="font-family:var(--f-outroll)">Outroll</a>
         <a href="#half-zoo" style="font-family:var(--f-halfzoo)">Half Zoo</a>
         <a href="#double-pals" style="font-family:var(--f-doublepals)">Double Pals</a>
+        <a href="#gum-luck" style="font-family:var(--f-gumluck)">Gum Luck</a>
+        <a href="#square-wheels" style="font-family:var(--f-squarewheels)">Square Wheels</a>
+        <a href="#sunny-gloomy" style="font-family:var(--f-sunnygloomy)">Sunny &amp; Gloomy</a>
       </nav>
     </div>
   </section>
@@ -203,21 +206,94 @@
     <div class="world__ghost" aria-hidden="true">2 + 2 = 4</div>
     <div class="wrap world__grid">
       <div class="world__copy">
-        <p class="world__meta"><span class="count"></span><span class="chip"><svg><use href="#i-phone"/></svg>iPhone</span><span class="chip"><svg><use href="#i-pad"/></svg>iPad</span><span class="chip">Merge puzzle</span><span class="chip">Free</span></p>
+        <p class="world__meta"><span class="count"></span><span class="chip"><svg><use href="#i-phone"/></svg>iPhone</span><span class="chip"><svg><use href="#i-pad"/></svg>iPad</span><span class="chip">Monster puzzles</span><span class="chip">Free</span></p>
         <h2 class="world__title"><a href="doublepals.html">Double<br>Pals</a></h2>
-        <p class="world__tag">Two alike make one bigger!</p>
-        <p class="world__body">A cute take on 2048 with a little math inside. Swipe the board, and two matching monsters team up into one twice as big: 2 + 2 = 4, 4 + 4 = 8, all the way to 2048.</p>
+        <p class="world__tag">Four cozy monster games in one.</p>
+        <p class="world__body">Two alike make one bigger: 2 + 2 = 4. Four games grow out of that one rule: doubling all the way to 2048 in Classic, chain reactions in Drop, 40 Riddles to crack, and Hugs, where there are no numbers at all.</p>
         <ul class="world__facts">
-          <li>11 monsters to meet, from tiny Teeny to Mighty Mo</li>
-          <li>Earn cookies as you play and trade them for a move back</li>
-          <li>Every merge is a small sum, and each monster's card shows it</li>
+          <li>Drop: tap a column, a pal drops in, and matching neighbours rush over</li>
+          <li>Riddles: 40 small boards where everyone has to hug into one pal in a few swipes</li>
+          <li>11 monsters to meet, each with a card that shows its sum, like 16 + 16 = 32</li>
         </ul>
         <div class="world__cta"><a class="btn" href="https://apps.apple.com/app/double-pals-monster-2048/id6850063598" data-magnetic>Download on the App Store <span aria-hidden="true">↗</span></a><a class="btn btn--ghost world__more" href="doublepals.html" data-magnetic>About the game <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="world__stage">
         <div class="tilt tilt--duo">
-          <a class="device device--phone device--back" href="doublepals.html" tabindex="-1" aria-hidden="true"><img src="assets/img/doublepals-2.webp" width="640" height="1391" alt="" loading="lazy"></a>
-          <a class="device device--phone" href="doublepals.html"><img src="assets/img/doublepals-1.webp" width="640" height="1391" alt="Double Pals: a 4 by 4 board of round felt monsters with numbers from 2 to 1024, a purple champion called Trio above it and three cookies in a tray" loading="lazy"></a>
+          <a class="device device--phone device--back" href="doublepals.html" tabindex="-1" aria-hidden="true"><img src="assets/img/doublepals-hugs.webp" width="640" height="1391" alt="" loading="lazy"></a>
+          <a class="device device--phone" href="doublepals.html"><img src="assets/img/doublepals-1.webp" width="640" height="1391" alt="Double Pals main screen: four tiles, each with its own game in play, named Classic, Drop, Riddles and Hugs, above a shelf of collected felt monsters" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="world" id="gum-luck" data-game="GumLuck" data-site="full" data-page="gumluck.html" data-theme="gumluck" data-platform="mobile" data-name="Gum Luck">
+    <div class="world__ghost" aria-hidden="true">Boing boing</div>
+    <div class="wrap world__grid world__grid--wide">
+      <div class="world__copy">
+        <p class="world__meta"><span class="count"></span><span class="chip"><svg><use href="#i-phone"/></svg>iPhone</span><span class="chip"><svg><use href="#i-pad"/></svg>iPad</span><span class="chip">Puzzle platformer</span><span class="chip">Free</span></p>
+        <h2 class="world__title"><a href="gumluck.html">Gum<br>Luck</a></h2>
+        <p class="world__tag">Trust nothing. Especially the floor.</p>
+        <p class="world__body">You are a tiny piece of gum, and all you want is to stick to a sneaker. Pull back, aim, let go. The catch is that every level plays a trick on you: spikes dodge, floors slip away, and the sneaker hops off just as you land.</p>
+        <ul class="world__facts">
+          <li>24 levels in four chapters: Sidewalk, Playground, Ice Rink and Cinema</li>
+          <li>Unlimited tries, and after a miss you are back at the start in a blink</li>
+          <li>Stuck? A hint shows up by itself after a few misses</li>
+        </ul>
+        <p class="world__status"><span class="pulse"></span>Coming soon to the App Store</p>
+        <div class="world__cta"><a class="btn world__more" href="gumluck.html" data-magnetic>About the game <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="world__stage">
+        <div class="tilt">
+          <a class="device device--phone-land" href="gumluck.html"><img src="assets/img/gumluck-1.webp" width="1800" height="828" alt="Gum Luck: a dotted arc shows the pink gum's jump over a row of spikes towards an orange sneaker, on a city sidewalk" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="world world--flip" id="square-wheels" data-game="SquareWheels" data-site="full" data-page="squarewheels.html" data-theme="squarewheels" data-platform="mobile" data-name="Square Wheels">
+    <div class="world__ghost" aria-hidden="true">Beep beep</div>
+    <div class="wrap world__grid world__grid--wide">
+      <div class="world__copy">
+        <p class="world__meta"><span class="count"></span><span class="chip"><svg><use href="#i-phone"/></svg>iPhone</span><span class="chip"><svg><use href="#i-pad"/></svg>iPad</span><span class="chip">Hill racing</span><span class="chip">Free</span></p>
+        <h2 class="world__title"><a href="squarewheels.html">Square<br>Wheels</a></h2>
+        <p class="world__tag">Race, and swap wheels on the fly.</p>
+        <p class="world__body">A silly hill race on a soft, wobbly car. Five kinds of wheels are always one tap away, and the road keeps asking for a different one: small for a steep climb, big for a road full of holes, square for stairs, paddles for water.</p>
+        <ul class="world__facts">
+          <li>8 levels with up to three stars each, and a three-stage rally</li>
+          <li>Two computer rivals who swap wheels by the same rules as you</li>
+          <li>The car bends, squashes and crumples, and one tap on the wrench puts it back on its wheels</li>
+        </ul>
+        <p class="world__status"><span class="pulse"></span>Coming soon to the App Store</p>
+        <div class="world__cta"><a class="btn world__more" href="squarewheels.html" data-magnetic>About the game <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="world__stage">
+        <div class="tilt">
+          <a class="device device--phone-land" href="squarewheels.html"><img src="assets/img/squarewheels-1.webp" width="1800" height="828" alt="Square Wheels: a red car with the number 7 climbing a grassy staircase on square wheels at sunset, with Brake and Gas pedals and five wheel buttons along the bottom" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="world" id="sunny-gloomy" data-game="SunnyGloomy" data-site="full" data-page="sunnygloomy.html" data-theme="sunnygloomy" data-platform="mobile" data-name="Sunny &amp; Gloomy">
+    <div class="world__ghost" aria-hidden="true">I knew it</div>
+    <div class="wrap world__grid">
+      <div class="world__copy">
+        <p class="world__meta"><span class="count"></span><span class="chip"><svg><use href="#i-phone"/></svg>iPhone</span><span class="chip"><svg><use href="#i-pad"/></svg>iPad</span><span class="chip">One-button platformer</span><span class="chip">Free</span></p>
+        <h2 class="world__title"><a href="sunnygloomy.html">Sunny &amp;<br>Gloomy</a></h2>
+        <p class="world__tag">One button. Two moods.</p>
+        <p class="world__body">An optimist and a pessimist run the same levels and see two different worlds. Sunny never stops: tap in time, or off the edge Sunny goes, smiling. Gloomy stops in front of every pit and thinks "I'll never make it", until you give a push.</p>
+        <ul class="world__facts">
+          <li>8 levels, and the button keeps getting a new job: jump, hold back, fly a jetpack, flip gravity, bounce</li>
+          <li>Reality Check: how many disasters Gloomy expected, and how many actually happened</li>
+          <li>Watch both runs together on a split screen: sunshine on top, rain below</li>
+        </ul>
+        <p class="world__status"><span class="pulse"></span>Coming soon to the App Store</p>
+        <div class="world__cta"><a class="btn world__more" href="sunnygloomy.html" data-magnetic>About the game <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="world__stage">
+        <div class="tilt tilt--duo">
+          <a class="device device--phone device--back" href="sunnygloomy.html" tabindex="-1" aria-hidden="true"><img src="assets/img/sunnygloomy-2.webp" width="640" height="1391" alt="" loading="lazy"></a>
+          <a class="device device--phone" href="sunnygloomy.html"><img src="assets/img/sunnygloomy-1.webp" width="640" height="1391" alt="Sunny &amp; Gloomy, both runs of one level on a split screen: on top, yellow Sunny in a propeller cap says See? It always works out! under a bright sun; below, blue Gloomy stands in the rain thinking This won't end well." loading="lazy"></a>
         </div>
       </div>
     </div>
